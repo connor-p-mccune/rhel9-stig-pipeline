@@ -127,24 +127,39 @@ verify_and_reboot_instructions() {
     echo
     echo "[STOP] The SSH configuration has an error (shown above)."
     echo "       Do NOT reboot and do NOT close this window."
-    echo "       Send Claude a screenshot of this error."
+    echo "       Fix the error shown above, then run: ./scripts/remediate.sh --verify"
     exit 1
   fi
 
   # 3. The STIG switches the server to the FIPS:STIG encryption policy, which
-  #    limits the kinds of login keys SSH accepts. Your key is Ed25519.
-  #    "sshd -T" prints the settings SSH will actually use; we look for
-  #    ssh-ed25519 as an exact entry in its comma-separated list of key types.
-  local key_types
+  #    limits the kinds of login keys SSH accepts. FIPS-approved key types
+  #    (ECDSA, RSA) keep working; Ed25519 does not. "sshd -T" prints the
+  #    settings SSH will actually use. We check every key in
+  #    ~/.ssh/authorized_keys (the keys allowed to log in as ec2-user) against
+  #    that list, and stop if none of them would still work.
+  local key_types any_ok=false ktype key comment want w ok
   key_types="$(sudo sshd -T | awk '/^pubkeyacceptedalgorithms /{print $2}')"
-  if [[ ",$key_types," == *",ssh-ed25519,"* ]]; then
-    echo "[OK]   SSH still accepts your Ed25519 key."
-  else
+  while read -r ktype key comment; do
+    [[ -z "$ktype" || "$ktype" == \#* ]] && continue
+    # An RSA key's type is "ssh-rsa", but what SSH checks is the signature
+    # method used with it (rsa-sha2-512 / rsa-sha2-256).
+    if [ "$ktype" = "ssh-rsa" ]; then want="rsa-sha2-512 rsa-sha2-256"; else want="$ktype"; fi
+    ok=false
+    for w in $want; do [[ ",$key_types," == *",$w,"* ]] && ok=true; done
+    if $ok; then
+      echo "[OK]   SSH will accept your $ktype key (${comment:-no label})."
+      any_ok=true
+    else
+      echo "[INFO] SSH will NOT accept your $ktype key (${comment:-no label}) after this change."
+    fi
+  done < <(tr -d '\r' < "$HOME/.ssh/authorized_keys")
+  if ! $any_ok; then
     echo
-    echo "[STOP] The new encryption policy no longer accepts Ed25519 keys,"
-    echo "       which is the type of key you log in with."
+    echo "[STOP] None of the keys you log in with will work under the new"
+    echo "       encryption policy."
     echo "       Do NOT reboot and do NOT close this window."
-    echo "       Send Claude a screenshot of this message."
+    echo "       Add a FIPS-approved login key (ECDSA or RSA) to ~/.ssh/authorized_keys,"
+    echo "       then run: ./scripts/remediate.sh --verify"
     exit 1
   fi
 
@@ -162,17 +177,18 @@ verify_and_reboot_instructions() {
  LAST CHECK BEFORE REBOOTING
 ------------------------------------------------------------------
  Keep THIS window open. On your laptop, open a SECOND PowerShell
- window and log in the same way:
+ window and log in with a key marked [OK] above. For this project
+ that's the ECDSA key:
 
-   ssh -o ServerAliveInterval=60 -i \$env:USERPROFILE\\.ssh\\stig-lab ec2-user@${ip:-<server IP>}
+   ssh -o ServerAliveInterval=60 -i \$env:USERPROFILE\\.ssh\\stig-lab-ecdsa ec2-user@${ip:-<server IP>}
 
  You'll see a long U.S. Government warning banner first. That's one
  of the fixes. If it asks you to confirm the fingerprint, type yes.
 
    - If you get in: type exit in the SECOND window, then come back
      to this window and reboot.
-   - If you can't get in: do NOT close this window. Send Claude the
-     error from the second window.
+   - If you can't get in: do NOT close this window. Fix the problem
+     from here first; this session is your way back in.
 ------------------------------------------------------------------
 
 Reboot now with: sudo reboot. Wait 60 seconds, SSH back in, then run: ./scripts/scan.sh hardened
