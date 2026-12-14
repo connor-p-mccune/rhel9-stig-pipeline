@@ -31,3 +31,11 @@ Decision: pin the image by exact name (`RHEL-9.8.0_HVM-20260908-x86_64-0-Hourly2
 
 Lesson: read the `Plan:` line before typing `yes`. A plan that says "destroy" when you expected only an IP refresh means something upstream changed.
 
+## Log in with an RSA 4096 key, not Ed25519
+
+Decided 2026-12-14.
+
+What happened: the first remediation run switched the server to the STIG's `FIPS:STIG` crypto policy. Before rebooting, `scripts/remediate.sh` checked the SSH daemon's effective settings (`sshd -T`) and found that `ssh-ed25519` was no longer an accepted login key type. The only login key was Ed25519, so a reboot would have locked the server out. The check stopped the run before that happened.
+
+Decision: use an RSA 4096 key (`~/.ssh/stig-lab-rsa`) for the AWS key pair and for logging in. ECDSA would also satisfy the crypto policy, but AWS key pairs only accept RSA and Ed25519 keys. RSA is the one type both accept. It also has to work for servers launched from the hardened image later, which start with the AWS key pair's key.
+

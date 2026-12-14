@@ -47,7 +47,7 @@ CAT I · RHEL-09-671010
 
 **What the automatic fix will do:** nothing. There is no automatic fix. RHEL 9 only supports FIPS mode if the server was **installed** with `fips=1`. Red Hat says turning it on afterward is not supported, and that a failure here is "a permanent finding until the system is reinstalled."
 
-**Note:** your guide mentions a rule called `enable_fips_mode`. In this STIG version that rule is `notselected` (it isn't part of the profile), so the FIPS gap shows up here instead.
+**Note:** SCAP Security Guide also has a rule called `enable_fips_mode`. In this STIG version that rule is `notselected` (it isn't part of the profile), so the FIPS gap shows up here instead.
 
 **Safe to auto-fix on a cloud server?** No. There's nothing to run. The real fix is building the image with `fips=1` from the start (at install time).
 
@@ -64,7 +64,7 @@ CAT I · RHEL-09-215105
 
 **What the automatic fix will do:** run `update-crypto-policies --set FIPS:STIG`. The rule itself warns that the server needs a reboot for this to fully take effect.
 
-**Safe to auto-fix on a cloud server?** Careful. This changes which login keys SSH accepts, and your lab key is **Ed25519**. Red Hat does not allow Ed25519 keys in FIPS mode. I couldn't confirm whether the `FIPS:STIG` policy alone (without full FIPS mode) rejects them. So after this fix runs and **before rebooting**, run `sudo sshd -T | grep -i pubkeyacceptedalgorithms` and confirm `ssh-ed25519` is still listed.
+**Safe to auto-fix on a cloud server?** Careful. This changes which login keys SSH accepts. The first remediation run confirmed that the `FIPS:STIG` policy on its own (without full FIPS mode) drops `ssh-ed25519` from the accepted key types, so an Ed25519 login key stops working after a reboot. This project logs in with an RSA 4096 key instead, the one type that both AWS key pairs and this policy accept. `scripts/remediate.sh` checks the accepted key types with `sudo sshd -T` before allowing a reboot.
 
 ---
 
@@ -111,7 +111,7 @@ CAT II · RHEL-09-611085
 
 **What the automatic fix will do:** turn every line containing `NOPASSWD` into a comment (it adds `# ` in front) and check the file with `visudo` so it can't break the file's syntax.
 
-**Safe to auto-fix on a cloud server?** No, not as-is. `ec2-user` has **no password**, because you log in with a key. After this fix, `sudo` asks for a password that doesn't exist. You can still log in over SSH, but you can never become root again. Prompt 6 handles this by setting a password for `ec2-user` first **and** skipping this rule.
+**Safe to auto-fix on a cloud server?** No, not as-is. `ec2-user` has **no password**, because you log in with a key. After this fix, `sudo` asks for a password that doesn't exist. You can still log in over SSH, but you can never become root again. `scripts/remediate.sh` handles this by setting a password for `ec2-user` first **and** skipping this rule.
 
 ---
 
@@ -139,7 +139,7 @@ CAT II · RHEL-09-654215
 
 **How the scanner checked it:** it read the audit rule files in `/etc/audit/rules.d/` looking for a rule that watches `/etc/sudoers` for writes and attribute changes (`perm=wa`).
 
-**What the automatic fix will do:** add two watch lines (32-bit and 64-bit) to `/etc/audit/rules.d/actions.rules`. The rules become active when the audit rules are reloaded, which the reboot in Prompt 6 does.
+**What the automatic fix will do:** add two watch lines (32-bit and 64-bit) to `/etc/audit/rules.d/actions.rules`. The rules become active when the audit rules are reloaded, which the reboot after remediation does.
 
 **Safe to auto-fix on a cloud server?** Yes. It only adds logging. This is 1 of **69** `audit_rules_*` failures in your baseline, and nearly all are this same safe kind of fix.
 
@@ -156,7 +156,7 @@ CAT II · RHEL-09-651010
 
 **What the automatic fix will do:** run the equivalent of `dnf install aide`.
 
-**Safe to auto-fix on a cloud server?** Yes. It's just installing a package. A related rule (`aide_build_database`) then builds the first fingerprint, which takes several minutes on a small server. Expect it to be one of the slow steps in Prompt 6.
+**Safe to auto-fix on a cloud server?** Yes. It's just installing a package. A related rule (`aide_build_database`) then builds the first fingerprint, which takes several minutes on a small server. Expect it to be one of the slow steps of the remediation run.
 
 ---
 
@@ -190,15 +190,15 @@ CAT III · RHEL-09-231030
 
 ---
 
-## Notes for Prompt 6
+## Notes for the remediation run
 
 - **`enable_fips_mode` isn't in this STIG version**, and the FIPS rule that did fail (`sysctl_crypto_fips_enabled`) has no automatic fix. Skipping FIPS in the playbook changes nothing. Record it in the exclusions register instead.
-- **`sudo_remove_nopasswd` passed its sibling check:** `sudo_remove_no_authenticate` passed, and `sudo_require_authentication` isn't in this profile. Of the three sudo rules the guide skips, only `sudo_remove_nopasswd` actually matters here.
-- **`configure_crypto_policy` isn't on the guide's skip list,** but it can change which SSH keys are accepted after reboot. Check `sshd -T` before rebooting (see #2).
+- **`sudo_remove_nopasswd` passed its sibling check:** `sudo_remove_no_authenticate` passed, and `sudo_require_authentication` isn't in this profile. Of the three sudo rules on the remediation skip list, only `sudo_remove_nopasswd` actually matters here.
+- **`configure_crypto_policy` is applied, not skipped,** but it changes which SSH keys are accepted after a reboot. `scripts/remediate.sh` checks this with `sshd -T` before allowing a reboot (see #2).
 
 ---
 
-## Quiz (answer in your next message)
+## Self-check questions
 
 1. `sudo_remove_nopasswd` is CAT II and `sshd_disable_empty_passwords` is CAT I. Which one is more dangerous to auto-fix on this server, and why doesn't the CAT level tell you that?
 2. SSH already refuses empty passwords by default, yet `sshd_disable_empty_passwords` failed. Why would the scanner fail a rule when the server is already behaving safely?

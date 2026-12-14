@@ -110,7 +110,7 @@ esac
 
 # oscap ran as root, so root owns the files it wrote. Hand them back to
 # ec2-user so git can commit them, even after the STIG tightens default
-# file permissions in Prompt 6.
+# file permissions during remediation.
 sudo chown "$(id -u):$(id -g)" "$OUT_DIR/results.xml" "$OUT_DIR/report.html"
 
 echo

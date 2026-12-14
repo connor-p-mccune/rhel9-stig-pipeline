@@ -28,7 +28,7 @@ output "ami_name" {
 
 output "ssh_command" {
   description = "Ready-to-paste SSH command for this server."
-  value       = "ssh -i ~/.ssh/stig-lab ec2-user@${aws_instance.stig_target.public_ip}"
+  value       = "ssh -i ~/.ssh/stig-lab-rsa ec2-user@${aws_instance.stig_target.public_ip}"
 }
 
 output "allowed_ssh_cidr" {

@@ -8,8 +8,8 @@
 #
 #   openscap-scanner     the scanner itself (the `oscap` command)
 #   scap-security-guide  the STIG rules, in a format the scanner can read
-#   openscap-utils       extra tools, including `autotailor` (used in Prompt 7)
-#   ansible-core         the tool that applies fixes (used in Prompt 6)
+#   openscap-utils       extra tools, including `autotailor` (builds the tailoring file)
+#   ansible-core         the tool that applies fixes (used by scripts/remediate.sh)
 #   git                  so the server can pull code from GitHub and push results
 #   python3-lxml         the XML library that scripts/parse_results.py uses
 #

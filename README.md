@@ -78,7 +78,7 @@ The full log, with reasons, is in [`docs/decisions.md`](docs/decisions.md).
 
   Each of these will get an entry in the exclusions register with a compensating control and the correct fix for a real deployment.
 - **The base image is pinned by exact name.** The original Terraform looked up "the newest RHEL 9 image." When Red Hat published a rebuilt RHEL 9.6 image dated after the 9.8 image, a routine `terraform apply` silently *replaced* the test server with a different OS release. Scores are only comparable on the same starting image, so the image is now pinned.
-- **The STIG's crypto policy locks out Ed25519 SSH keys.** The STIG switches the system to the `FIPS:STIG` crypto policy, which only accepts FIPS-approved key types. The remediation script checks every authorized login key against the SSH daemon's effective settings before allowing a reboot. On the first run that check stopped the reboot, because the only login key was Ed25519. The fix is to log in with an ECDSA P-384 key.
+- **The STIG's crypto policy locks out Ed25519 SSH keys.** The STIG switches the system to the `FIPS:STIG` crypto policy, which only accepts FIPS-approved key types. The remediation script checks every authorized login key against the SSH daemon's effective settings before allowing a reboot. On the first run that check stopped the reboot, because the only login key was Ed25519. AWS key pairs only accept RSA or Ed25519, so the project now uses an RSA 4096 key, the one type both sides accept.
 - **Remediation is built to survive real conditions.** It does a dry run (check mode) first, keeps going past individual task failures while logging them, runs in the background so a dropped SSH connection doesn't kill a 30-minute run, and makes the operator prove a fresh SSH login works before rebooting.
 
 ---
@@ -130,7 +130,7 @@ Running the server costs a few cents per hour. Stop it when you're not using it.
 
 ## Roadmap
 
-1. Re-run remediation end to end with an ECDSA login key, publish the hardened scan and before/after table.
+1. Re-run remediation end to end with an RSA login key, publish the hardened scan and before/after table.
 2. Write the exclusions register (bucketed: install-time only, breaks this environment, needs missing infrastructure, not applicable), build the tailoring file from one shared rule list, and publish a tailored score.
 3. Restructure the fixes into an Ansible role split by severity. Prove it's idempotent (a second run reports `changed=0`) and lint it.
 4. Build the golden AMI with Packer (`ansible-local`), gated on a minimum compliance score.

@@ -133,7 +133,7 @@ verify_and_reboot_instructions() {
 
   # 3. The STIG switches the server to the FIPS:STIG encryption policy, which
   #    limits the kinds of login keys SSH accepts. FIPS-approved key types
-  #    (ECDSA, RSA) keep working; Ed25519 does not. "sshd -T" prints the
+  #    (RSA, ECDSA) keep working; Ed25519 does not. "sshd -T" prints the
   #    settings SSH will actually use. We check every key in
   #    ~/.ssh/authorized_keys (the keys allowed to log in as ec2-user) against
   #    that list, and stop if none of them would still work.
@@ -158,7 +158,7 @@ verify_and_reboot_instructions() {
     echo "[STOP] None of the keys you log in with will work under the new"
     echo "       encryption policy."
     echo "       Do NOT reboot and do NOT close this window."
-    echo "       Add a FIPS-approved login key (ECDSA or RSA) to ~/.ssh/authorized_keys,"
+    echo "       Add a FIPS-approved login key (RSA or ECDSA) to ~/.ssh/authorized_keys,"
     echo "       then run: ./scripts/remediate.sh --verify"
     exit 1
   fi
@@ -178,9 +178,9 @@ verify_and_reboot_instructions() {
 ------------------------------------------------------------------
  Keep THIS window open. On your laptop, open a SECOND PowerShell
  window and log in with a key marked [OK] above. For this project
- that's the ECDSA key:
+ that's the RSA key:
 
-   ssh -o ServerAliveInterval=60 -i \$env:USERPROFILE\\.ssh\\stig-lab-ecdsa ec2-user@${ip:-<server IP>}
+   ssh -o ServerAliveInterval=60 -i \$env:USERPROFILE\\.ssh\\stig-lab-rsa ec2-user@${ip:-<server IP>}
 
  You'll see a long U.S. Government warning banner first. That's one
  of the fixes. If it asks you to confirm the fingerprint, type yes.
@@ -326,8 +326,8 @@ Everything shown here is also saved to $RUN_LOG
 EOF
 sleep 3
 
-# The guide's version pipes the output through "tee" (show it AND save it).
-# This does the same thing in a way that survives a dropped connection:
+# Show the output live AND save it to the log, in a way that survives a
+# dropped connection:
 # "nohup ... &" runs Ansible in the background, immune to the SSH session
 # ending, writing everything to the log. "tail -f" shows the log live and
 # stops by itself when Ansible finishes.
