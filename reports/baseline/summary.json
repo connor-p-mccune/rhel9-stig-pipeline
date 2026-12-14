@@ -1,11 +1,11 @@
 {
   "label": "baseline",
   "results_file": "reports/baseline/results.xml",
-  "content_version": "0.1.82",
+  "content_version": "0.1.83",
   "profile": "xccdf_org.ssgproject.content_profile_stig",
-  "start_time": "2026-09-25T14:35:29+00:00",
-  "end_time": "2026-09-25T14:35:56+00:00",
-  "score": 46.461399,
+  "start_time": "2026-12-14T23:20:16+00:00",
+  "end_time": "2026-12-14T23:20:46+00:00",
+  "score": 46.483509,
   "score_max": 100.0,
   "counts": {
     "CAT I": {
@@ -18,8 +18,8 @@
     },
     "CAT II": {
       "pass": 151,
-      "fail": 223,
-      "notapplicable": 34,
+      "fail": 222,
+      "notapplicable": 35,
       "notchecked": 9,
       "error": 0,
       "other": 0
@@ -43,8 +43,8 @@
   },
   "totals": {
     "pass": 168,
-    "fail": 256,
-    "notapplicable": 43,
+    "fail": 255,
+    "notapplicable": 44,
     "notchecked": 10,
     "error": 0,
     "other": 0
@@ -78,10 +78,7 @@
       "package_aide_installed",
       "aide_build_database",
       "aide_check_audit_tools",
-      "aide_scan_notification",
       "aide_use_fips_hashes",
-      "fips_crypto_subpolicy",
-      "fips_custom_stig_sub_policy",
       "harden_sshd_ciphers_opensshserver_conf_crypto_policy",
       "harden_sshd_macs_openssh_conf_crypto_policy",
       "harden_sshd_macs_opensshserver_conf_crypto_policy",
@@ -112,6 +109,7 @@
       "accounts_password_pam_minlen",
       "accounts_password_pam_ocredit",
       "accounts_password_pam_pwquality_retry",
+      "accounts_password_pam_pwquality_system_auth",
       "accounts_password_pam_ucredit",
       "service_debug-shell_disabled",
       "grub2_disable_interactive_boot",
@@ -288,6 +286,7 @@
       "audit_rules_privileged_commands_umount",
       "audit_rules_privileged_commands_unix_chkpwd",
       "audit_rules_privileged_commands_unix_update",
+      "audit_rules_privileged_commands_useradd",
       "audit_rules_privileged_commands_userhelper",
       "audit_rules_privileged_commands_usermod",
       "auditd_data_disk_error_action_stig",
@@ -327,6 +326,6 @@
       "sysctl_net_ipv4_icmp_ignore_bogus_error_responses"
     ]
   },
-  "notselected_skipped": 1063,
+  "notselected_skipped": 1067,
   "note": "notchecked means no automated test exists — these are NOT passes."
 }
