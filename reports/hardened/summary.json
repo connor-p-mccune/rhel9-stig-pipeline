@@ -1,0 +1,91 @@
+{
+  "label": "hardened",
+  "results_file": "reports/hardened/results.xml",
+  "content_version": "0.1.83",
+  "profile": "xccdf_org.ssgproject.content_profile_stig",
+  "start_time": "2026-12-15T00:35:34+00:00",
+  "end_time": "2026-12-15T00:36:11+00:00",
+  "score": 92.585785,
+  "score_max": 100.0,
+  "counts": {
+    "CAT I": {
+      "pass": 20,
+      "fail": 3,
+      "notapplicable": 5,
+      "notchecked": 1,
+      "error": 0,
+      "other": 0
+    },
+    "CAT II": {
+      "pass": 363,
+      "fail": 14,
+      "notapplicable": 31,
+      "notchecked": 9,
+      "error": 0,
+      "other": 0
+    },
+    "CAT III": {
+      "pass": 20,
+      "fail": 6,
+      "notapplicable": 1,
+      "notchecked": 0,
+      "error": 0,
+      "other": 0
+    },
+    "Unrated": {
+      "pass": 3,
+      "fail": 0,
+      "notapplicable": 1,
+      "notchecked": 0,
+      "error": 0,
+      "other": 0
+    }
+  },
+  "totals": {
+    "pass": 406,
+    "fail": 23,
+    "notapplicable": 38,
+    "notchecked": 10,
+    "error": 0,
+    "other": 0
+  },
+  "cat1_failures": [
+    "sysctl_crypto_fips_enabled",
+    "grub2_admin_username",
+    "grub2_password"
+  ],
+  "failures_by_category": {
+    "CAT I": [
+      "sysctl_crypto_fips_enabled",
+      "grub2_admin_username",
+      "grub2_password"
+    ],
+    "CAT II": [
+      "aide_scan_notification",
+      "partition_for_var_tmp",
+      "sudo_remove_nopasswd",
+      "accounts_authorized_local_users",
+      "accounts_password_set_max_life_existing",
+      "accounts_password_set_min_life_existing",
+      "use_pam_wheel_for_su",
+      "network_configure_name_resolution",
+      "sysctl_user_max_user_namespaces_no_remediation",
+      "selinux_context_elevation_for_sudo",
+      "service_fapolicyd_enabled",
+      "fapolicy_default_deny",
+      "postfix_prevent_unrestricted_relay",
+      "sssd_enable_certmap"
+    ],
+    "CAT III": [
+      "partition_for_home",
+      "partition_for_tmp",
+      "partition_for_var",
+      "partition_for_var_log",
+      "partition_for_var_log_audit",
+      "configure_usbguard_auditbackend"
+    ],
+    "Unrated": []
+  },
+  "notselected_skipped": 1067,
+  "note": "notchecked means no automated test exists — these are NOT passes."
+}
