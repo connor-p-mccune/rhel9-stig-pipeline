@@ -8,7 +8,7 @@ Reason: DISA's RHEL 9 STIG is mature and RHEL 9 is what most defense environment
 
 <!-- Add new entries below this line, most recent last -->
 
-## Pinned scan content and tool versions
+## Pinned scan content and tool versions (September baseline, superseded below)
 
 Recorded 2026-09-25 from `scripts/bootstrap.sh` on the test server.
 
@@ -38,4 +38,19 @@ Decided 2026-12-14.
 What happened: the first remediation run switched the server to the STIG's `FIPS:STIG` crypto policy. Before rebooting, `scripts/remediate.sh` checked the SSH daemon's effective settings (`sshd -T`) and found that `ssh-ed25519` was no longer an accepted login key type. The only login key was Ed25519, so a reboot would have locked the server out. The check stopped the run before that happened.
 
 Decision: use an RSA 4096 key (`~/.ssh/stig-lab-rsa`) for the AWS key pair and for logging in. ECDSA would also satisfy the crypto policy, but AWS key pairs only accept RSA and Ed25519 keys. RSA is the one type both accept. It also has to work for servers launched from the hardened image later, which start with the AWS key pair's key.
+
+## Re-baseline against DISA STIG V2R10
+
+Decided 2026-12-14.
+
+Between the first baseline (September) and the remediation run (December), DISA released STIG V2R10 for RHEL 9 and Red Hat shipped matching scan content. A fresh server now installs the newer content, so the September baseline (V2R9) is no longer a fair comparison. The baseline was re-run on the rebuilt server so the before and after scans use the same rules.
+
+- Base image: unchanged, `RHEL-9.8.0_HVM-20260908-x86_64-0-Hourly2-GP3` (`ami-0fec1400d2a5313ec`). The tools that `scripts/bootstrap.sh` installs come from the current RHEL 9 repositories, now at 9.9.
+- scap-security-guide: 0.1.83-1.el9_9
+- DISA STIG release (from the SSG `stig` profile description): V2R10
+- OpenSCAP: 1.3.16
+- ansible-core: 2.14.18
+- Ansible collections: ansible.posix 1.6.2, community.general 9.5.13
+
+The September V2R9 baseline stays in the repository history (commit `5ccdfd9`).
 
