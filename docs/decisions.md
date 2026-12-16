@@ -54,3 +54,17 @@ Between the first baseline (September) and the remediation run (December), DISA 
 
 The September V2R9 baseline stays in the repository history (commit `5ccdfd9`).
 
+## Exclusions register and tailored profile
+
+Decided 2026-12-14.
+
+After remediation, 23 rules still failed. Each one was reviewed and either excluded or kept as an open finding:
+
+- **17 rules are excluded** and written up in `docs/exclusions-register.md`: 7 can't be fixed after installation, 5 would break this environment, and 5 need infrastructure the lab doesn't have. Each entry gives the reason, the compensating control, the correct real-world fix, and the accepted risk.
+- **6 rules are open findings, not exceptions.** Five have automatic fixes that weren't in the results-based playbook because the rules only started failing after remediation installed new packages or set a password. The sixth, `use_pam_wheel_for_su`, has only a shell-script fix in the content but is safe to apply here. All six stay in the tailored profile so the scans keep showing them until the Ansible role closes them.
+
+One list, `ansible/excluded-rules.txt`, drives the exclusions. `scripts/make-tailoring.sh` builds the tailoring file from it and refuses to run if a rule has no register entry, so the register and the scanner can't drift apart. The Ansible role will read the same list.
+
+The tailored score is always reported next to the baseline and hardened scores, never instead of them. Excluding a rule stops it from being scored; it doesn't fix it. `scripts/compare.py` only counts baseline to hardened as improvement.
+
+`scripts/check-compensating.sh` records the settings the compensating controls depend on, so the register points at evidence rather than claims.

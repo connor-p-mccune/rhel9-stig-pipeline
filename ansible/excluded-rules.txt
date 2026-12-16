@@ -1,0 +1,48 @@
+# ansible/excluded-rules.txt
+#
+# Rules deliberately left out of this project's tailored DISA STIG profile.
+# This is the ONE list that drives the exceptions:
+#   - scripts/make-tailoring.sh reads it to build ansible/tailoring.xml
+#   - the Ansible role (next step) will read it to drop these fixes
+#   - every rule here must have its own entry in docs/exclusions-register.md,
+#     and make-tailoring.sh stops if one is missing
+#
+# Format: one short rule ID per line (the part after
+# "xccdf_org.ssgproject.content_rule_"), then "#", the bucket letter, and a
+# short reason. Blank lines and lines starting with # are ignored.
+#
+# Buckets:
+#   A  cannot be fixed after installation
+#   B  breaks this environment
+#   C  needs infrastructure this lab doesn't have
+#   D  not applicable (none listed: the scanner already marks those
+#      "notapplicable" on its own, so they need no exception)
+#
+# Not on this list on purpose: six rules that still fail but can and will be
+# fixed (aide_scan_notification, postfix_prevent_unrestricted_relay,
+# configure_usbguard_auditbackend, accounts_password_set_max_life_existing,
+# accounts_password_set_min_life_existing, use_pam_wheel_for_su). They are
+# tracked as open findings in the register, not as exceptions.
+
+# --- A: cannot be fixed after installation ---
+sysctl_crypto_fips_enabled                      # A  FIPS mode can only be turned on when RHEL 9 is installed
+partition_for_home                              # A  needs its own partition, set when the disk is laid out at install
+partition_for_tmp                               # A  needs its own partition, set when the disk is laid out at install
+partition_for_var                               # A  needs its own partition, set when the disk is laid out at install
+partition_for_var_log                           # A  needs its own partition, set when the disk is laid out at install
+partition_for_var_log_audit                     # A  needs its own partition, set when the disk is laid out at install
+partition_for_var_tmp                           # A  needs its own partition, set when the disk is laid out at install
+
+# --- B: breaks this environment ---
+sudo_remove_nopasswd                            # B  ec2-user has no password by design; removing NOPASSWD locks it out of root
+service_fapolicyd_enabled                       # B  default deny blocks Ansible collections and this project's Python scripts
+fapolicy_default_deny                           # B  same as above; needs an allow list built first
+selinux_context_elevation_for_sudo              # B  needs admin accounts mapped to a confined SELinux user, or sudo breaks
+sysctl_user_max_user_namespaces_no_remediation  # B  turning off user namespaces breaks containers; a decision for each workload
+
+# --- C: needs infrastructure this lab doesn't have ---
+grub2_password                                  # C  boot loader password needs a managed secret at image build
+grub2_admin_username                            # C  goes with grub2_password
+accounts_authorized_local_users                 # C  needs the organization's approved list of local accounts
+network_configure_name_resolution               # C  wants two or more DNS servers; the AWS VPC provides one resolver
+sssd_enable_certmap                             # C  smart card (CAC) login needs certificate authority infrastructure
