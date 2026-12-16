@@ -1,0 +1,26 @@
+---
+# ansible/site.yml
+#
+# The entry point. It applies the stig_baseline role (the DISA STIG for
+# RHEL 9, minus this project's documented exclusions) to every host in the
+# inventory. Here that's always the machine Ansible is running on: the test
+# server hardens itself, and so does the temporary server in the image build.
+#
+# Run it from this folder so ansible.cfg is used:
+#   cd ansible && ansible-playbook site.yml
+# (scripts/apply-role.sh does this for you.)
+
+- name: Apply the DISA STIG baseline for RHEL 9
+  hosts: all
+  # Every STIG fix changes system files, so each task runs as root (via sudo).
+  become: true
+  # Ansible normally stops a host at its first failed task. A handful of
+  # generated STIG tasks are safety checks that refuse to act in some
+  # situations (for example, the firewall rule won't change anything while
+  # firewalld isn't running). One of those shouldn't throw away the rest of
+  # the hardening, so failures are logged and the run keeps going.
+  # scripts/apply-role.sh reports every failed task, and the scan afterward
+  # shows the rule as still failing.
+  ignore_errors: true
+  roles:
+    - role: stig_baseline

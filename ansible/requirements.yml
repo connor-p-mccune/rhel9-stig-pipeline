@@ -1,0 +1,14 @@
+---
+# ansible/requirements.yml
+#
+# The add-on Ansible collections the STIG tasks use. The versions are pinned:
+# RHEL 9 ships ansible-core 2.14, and newer releases of both collections no
+# longer support it (see docs/decisions.md).
+#
+# Install them with:
+#   ansible-galaxy collection install -r ansible/requirements.yml
+collections:
+  - name: ansible.posix
+    version: "1.6.2"
+  - name: community.general
+    version: "9.5.13"

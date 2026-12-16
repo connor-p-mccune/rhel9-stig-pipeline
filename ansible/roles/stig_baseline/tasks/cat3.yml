@@ -1,0 +1,1689 @@
+# GENERATED FILE. Do not edit by hand.
+# Built by scripts/build-role.py from ansible/remediate-full.yml
+# (scap-security-guide 0.1.83, DISA STIG for RHEL 9 V2R10),
+# minus the rules in ansible/excluded-rules.txt. To change it, change
+# those inputs and run the script again.
+# Contents: CAT III (low severity). 74 tasks for 19 rules.
+---
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-90837-6
+  - DISA-STIG-RHEL-09-651030
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SI-7
+  - NIST-800-53-SI-7(1)
+  - aide_verify_acls
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Gather list of packages
+  ansible.builtin.package_facts:
+    manager: auto
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90837-6
+  - DISA-STIG-RHEL-09-651030
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SI-7
+  - NIST-800-53-SI-7(1)
+  - aide_verify_acls
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Get rules groups
+  ansible.builtin.shell: |
+    set -o pipefail
+    LC_ALL=C grep "^[A-Z][A-Za-z_]*" /etc/aide.conf | grep -v "^ALLXTRAHASHES" | cut -f1 -d '=' | tr -d ' ' | sort -u || true
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - '''aide'' in ansible_facts.packages'
+  register: find_rules_groups_results
+  changed_when: false
+  check_mode: false
+  tags:
+  - CCE-90837-6
+  - DISA-STIG-RHEL-09-651030
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SI-7
+  - NIST-800-53-SI-7(1)
+  - aide_verify_acls
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Ensure the acl rule is present when aide is installed.
+  ansible.builtin.replace:
+    path: /etc/aide.conf
+    regexp: (^\s*{{ item }}\s*=\s*)(?!.*acl)([^\s]*)
+    replace: \g<1>\g<2>+acl
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - find_rules_groups_results is not skipped and 'aide' in ansible_facts.packages
+  with_items: '{{ find_rules_groups_results.stdout_lines | map(''trim'') | list }}'
+  tags:
+  - CCE-90837-6
+  - DISA-STIG-RHEL-09-651030
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SI-7
+  - NIST-800-53-SI-7(1)
+  - aide_verify_acls
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Ensure the acl attribute is present on selection lines with direct attributes
+  ansible.builtin.replace:
+    path: /etc/aide.conf
+    regexp: ^(\/\S+\s+)(?!.*acl)([a-z][a-zA-Z0-9+]*)
+    replace: \g<1>\g<2>+acl
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - '''aide'' in ansible_facts.packages'
+  tags:
+  - CCE-90837-6
+  - DISA-STIG-RHEL-09-651030
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SI-7
+  - NIST-800-53-SI-7(1)
+  - aide_verify_acls
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-83439-0
+  - DISA-STIG-RHEL-09-651035
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SI-7
+  - NIST-800-53-SI-7(1)
+  - aide_verify_ext_attributes
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Gather list of packages
+  ansible.builtin.package_facts:
+    manager: auto
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-83439-0
+  - DISA-STIG-RHEL-09-651035
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SI-7
+  - NIST-800-53-SI-7(1)
+  - aide_verify_ext_attributes
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Get rules groups
+  ansible.builtin.shell: |
+    set -o pipefail
+    LC_ALL=C grep "^[A-Z][A-Za-z_]*" /etc/aide.conf | grep -v "^ALLXTRAHASHES" | cut -f1 -d '=' | tr -d ' ' | sort -u || true
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - '''aide'' in ansible_facts.packages'
+  register: find_rules_groups_results
+  changed_when: false
+  check_mode: false
+  tags:
+  - CCE-83439-0
+  - DISA-STIG-RHEL-09-651035
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SI-7
+  - NIST-800-53-SI-7(1)
+  - aide_verify_ext_attributes
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Ensure the xattrs rule is present when aide is installed.
+  ansible.builtin.replace:
+    path: /etc/aide.conf
+    regexp: (^\s*{{ item }}\s*=\s*)(?!.*xattrs)([^\s]*)
+    replace: \g<1>\g<2>+xattrs
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - find_rules_groups_results is not skipped and 'aide' in ansible_facts.packages
+  with_items: '{{ find_rules_groups_results.stdout_lines | map(''trim'') | list }}'
+  tags:
+  - CCE-83439-0
+  - DISA-STIG-RHEL-09-651035
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SI-7
+  - NIST-800-53-SI-7(1)
+  - aide_verify_ext_attributes
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Ensure the xattrs attribute is present on selection lines with direct attributes
+  ansible.builtin.replace:
+    path: /etc/aide.conf
+    regexp: ^(\/\S+\s+)(?!.*xattrs)([a-z][a-zA-Z0-9+]*)
+    replace: \g<1>\g<2>+xattrs
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - '''aide'' in ansible_facts.packages'
+  tags:
+  - CCE-83439-0
+  - DISA-STIG-RHEL-09-651035
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SI-7
+  - NIST-800-53-SI-7(1)
+  - aide_verify_ext_attributes
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-90257-7
+  - DISA-STIG-RHEL-09-271030
+  - DISA-STIG-RHEL-09-271035
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - dconf_gnome_disable_autorun
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - no_reboot_needed
+  - unknown_strategy
+
+- name: Disable GNOME3 Automounting - autorun-never
+  community.general.ini_file:
+    mode: 420
+    dest: /etc/dconf/db/local.d/00-security-settings
+    section: org/gnome/desktop/media-handling
+    option: autorun-never
+    value: 'true'
+    create: true
+    no_extra_spaces: true
+  register: result_ini
+  when: '"gdm" in ansible_facts.packages'
+  tags:
+  - CCE-90257-7
+  - DISA-STIG-RHEL-09-271030
+  - DISA-STIG-RHEL-09-271035
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - dconf_gnome_disable_autorun
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - no_reboot_needed
+  - unknown_strategy
+
+- name: Prevent user modification of GNOME3 Automounting - autorun-never
+  ansible.builtin.lineinfile:
+    mode: 420
+    path: /etc/dconf/db/local.d/locks/00-security-settings-lock
+    regexp: ^/org/gnome/desktop/media-handling/autorun-never$
+    line: /org/gnome/desktop/media-handling/autorun-never
+    create: true
+  register: result_lineinfile
+  when: '"gdm" in ansible_facts.packages'
+  tags:
+  - CCE-90257-7
+  - DISA-STIG-RHEL-09-271030
+  - DISA-STIG-RHEL-09-271035
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - dconf_gnome_disable_autorun
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - no_reboot_needed
+  - unknown_strategy
+
+- name: Dconf Update
+  ansible.builtin.command: dconf update
+  changed_when: true
+  when:
+  - '"gdm" in ansible_facts.packages'
+  - result_ini is changed or result_lineinfile is changed
+  tags:
+  - CCE-90257-7
+  - DISA-STIG-RHEL-09-271030
+  - DISA-STIG-RHEL-09-271035
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - dconf_gnome_disable_autorun
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - no_reboot_needed
+  - unknown_strategy
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-83458-0
+  - DISA-STIG-RHEL-09-214035
+  - NIST-800-53-CM-11(a)
+  - NIST-800-53-CM-11(b)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SI-2(6)
+  - clean_components_post_updating
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Ensure dnf Removes Previous Package Versions - Ensure DNF Removes Previous
+    Package Versions
+  ansible.builtin.lineinfile:
+    dest: /etc/dnf/dnf.conf
+    regexp: ^#?clean_requirements_on_remove
+    line: clean_requirements_on_remove=1
+    insertafter: \[main\]
+    create: true
+    mode: 420
+  when: ( not ( "kernel-core" in ansible_facts.packages and "bootc" in ansible_facts.packages
+    and not "openshift-kubelet" in ansible_facts.packages and "ostree" in ansible_proc_cmdline
+    ) and "dnf" in ansible_facts.packages )
+  tags:
+  - CCE-83458-0
+  - DISA-STIG-RHEL-09-214035
+  - NIST-800-53-CM-11(a)
+  - NIST-800-53-CM-11(b)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SI-2(6)
+  - clean_components_post_updating
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-83641-1
+  - CJIS-5.5.2.2
+  - DISA-STIG-RHEL-09-412040
+  - NIST-800-53-AC-10
+  - NIST-800-53-CM-6(a)
+  - accounts_max_concurrent_login_sessions
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Find /etc/security/limits.d files containing maxlogins configuration
+  ansible.builtin.find:
+    paths: /etc/security/limits.d
+    contains: ^[\s]*\*[\s]+(?:(?:hard)|(?:-))[\s]+maxlogins
+    patterns: '*.conf'
+  register: maxlogins
+  when: ( "pam" in ansible_facts.packages and "kernel-core" in ansible_facts.packages
+    )
+  tags:
+  - CCE-83641-1
+  - CJIS-5.5.2.2
+  - DISA-STIG-RHEL-09-412040
+  - NIST-800-53-AC-10
+  - NIST-800-53-CM-6(a)
+  - accounts_max_concurrent_login_sessions
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Limit the Number of Concurrent Login Sessions Allowed Per User in files from
+    limits.d
+  ansible.builtin.replace:
+    dest: '{{ item.path }}'
+    regexp: ^#?\*.*maxlogins.*
+    replace: '*          hard    maxlogins     {{ var_accounts_max_concurrent_login_sessions
+      }}'
+  with_items:
+  - '{{ maxlogins.files }}'
+  when: ( "pam" in ansible_facts.packages and "kernel-core" in ansible_facts.packages
+    )
+  tags:
+  - CCE-83641-1
+  - CJIS-5.5.2.2
+  - DISA-STIG-RHEL-09-412040
+  - NIST-800-53-AC-10
+  - NIST-800-53-CM-6(a)
+  - accounts_max_concurrent_login_sessions
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Limit the Number of Concurrent Login Sessions Allowed Per User
+  ansible.builtin.lineinfile:
+    state: present
+    dest: /etc/security/limits.conf
+    insertbefore: ^# End of file
+    regexp: ^#?\*.*maxlogins
+    line: '*          hard    maxlogins     {{ var_accounts_max_concurrent_login_sessions
+      }}'
+    create: true
+    mode: 420
+  when:
+  - ( "pam" in ansible_facts.packages and "kernel-core" in ansible_facts.packages
+    )
+  - maxlogins.matched == 0
+  tags:
+  - CCE-83641-1
+  - CJIS-5.5.2.2
+  - DISA-STIG-RHEL-09-412040
+  - NIST-800-53-AC-10
+  - NIST-800-53-CM-6(a)
+  - accounts_max_concurrent_login_sessions
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-83843-3
+  - DISA-STIG-RHEL-09-212050
+  - NIST-800-53-SI-16
+  - grub2_pti_argument
+  - low_disruption
+  - low_severity
+  - medium_complexity
+  - reboot_required
+  - restrict_strategy
+
+- name: Check if pti argument is already present in /etc/default/grub
+  ansible.builtin.slurp:
+    src: /etc/default/grub
+  register: etc_default_grub
+  when: ( "grub2-common" in ansible_facts.packages and "kernel-core" in ansible_facts.packages
+    )
+  tags:
+  - CCE-83843-3
+  - DISA-STIG-RHEL-09-212050
+  - NIST-800-53-SI-16
+  - grub2_pti_argument
+  - low_disruption
+  - low_severity
+  - medium_complexity
+  - reboot_required
+  - restrict_strategy
+
+- name: Add pti argument to an empty or missing GRUB_CMDLINE_LINUX in /etc/default/grub
+  ansible.builtin.lineinfile:
+    path: /etc/default/grub
+    regexp: ^\s*GRUB_CMDLINE_LINUX=\s*"?\s*"?\s*$
+    line: GRUB_CMDLINE_LINUX="pti=on"
+  when:
+  - ( "grub2-common" in ansible_facts.packages and "kernel-core" in ansible_facts.packages
+    )
+  - (etc_default_grub['content'] | b64decode) is not search('(?m)^[ \t]*GRUB_CMDLINE_LINUX=[
+    \t]*"?[ \t]*[^"\s]')
+  tags:
+  - CCE-83843-3
+  - DISA-STIG-RHEL-09-212050
+  - NIST-800-53-SI-16
+  - grub2_pti_argument
+  - low_disruption
+  - low_severity
+  - medium_complexity
+  - reboot_required
+  - restrict_strategy
+
+- name: Check if pti argument is already present
+  ansible.builtin.command: /sbin/grubby --info=ALL
+  register: grubby_info
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  when: ( "grub2-common" in ansible_facts.packages and "kernel-core" in ansible_facts.packages
+    )
+  tags:
+  - CCE-83843-3
+  - DISA-STIG-RHEL-09-212050
+  - NIST-800-53-SI-16
+  - grub2_pti_argument
+  - low_disruption
+  - low_severity
+  - medium_complexity
+  - reboot_required
+  - restrict_strategy
+
+- name: Update grub defaults and the bootloader menu
+  ansible.builtin.command: /sbin/grubby --update-kernel=ALL --args="pti=on"
+  changed_when: true
+  when:
+  - ( "grub2-common" in ansible_facts.packages and "kernel-core" in ansible_facts.packages
+    )
+  - (grubby_info.stdout is not search('pti=on')) or ((etc_default_grub['content']
+    | b64decode) is not search('pti=on'))
+  tags:
+  - CCE-83843-3
+  - DISA-STIG-RHEL-09-212050
+  - NIST-800-53-SI-16
+  - grub2_pti_argument
+  - low_disruption
+  - low_severity
+  - medium_complexity
+  - reboot_required
+  - restrict_strategy
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-84060-3
+  - DISA-STIG-RHEL-09-213055
+  - NIST-800-53-AC-18
+  - disable_strategy
+  - kernel_module_firewire-core_disabled
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+
+- name: Ensure kernel module 'firewire-core' is disabled
+  ansible.builtin.lineinfile:
+    create: true
+    dest: /etc/modprobe.d/firewire-core.conf
+    regexp: install\s+firewire-core
+    line: install firewire-core /bin/false
+    mode: 420
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84060-3
+  - DISA-STIG-RHEL-09-213055
+  - NIST-800-53-AC-18
+  - disable_strategy
+  - kernel_module_firewire-core_disabled
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+
+- name: Ensure kernel module 'firewire-core' is blacklisted
+  ansible.builtin.lineinfile:
+    create: true
+    dest: /etc/modprobe.d/firewire-core.conf
+    regexp: ^blacklist firewire-core$
+    line: blacklist firewire-core
+    mode: 420
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84060-3
+  - DISA-STIG-RHEL-09-213055
+  - NIST-800-53-AC-18
+  - disable_strategy
+  - kernel_module_firewire-core_disabled
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-84065-2
+  - DISA-STIG-RHEL-09-213065
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-171-03.14.06
+  - NIST-800-172-03.11.09E
+  - NIST-800-172-03.14.17E
+  - NIST-800-172-03.14.18E
+  - NIST-800-172-03.14.19E
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - disable_strategy
+  - kernel_module_tipc_disabled
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+
+- name: Ensure kernel module 'tipc' is disabled
+  ansible.builtin.lineinfile:
+    create: true
+    dest: /etc/modprobe.d/tipc.conf
+    regexp: install\s+tipc
+    line: install tipc /bin/false
+    mode: 420
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84065-2
+  - DISA-STIG-RHEL-09-213065
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-171-03.14.06
+  - NIST-800-172-03.11.09E
+  - NIST-800-172-03.14.17E
+  - NIST-800-172-03.14.18E
+  - NIST-800-172-03.14.19E
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - disable_strategy
+  - kernel_module_tipc_disabled
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+
+- name: Ensure kernel module 'tipc' is blacklisted
+  ansible.builtin.lineinfile:
+    create: true
+    dest: /etc/modprobe.d/tipc.conf
+    regexp: ^blacklist tipc$
+    line: blacklist tipc
+    mode: 420
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84065-2
+  - DISA-STIG-RHEL-09-213065
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-171-03.14.06
+  - NIST-800-172-03.11.09E
+  - NIST-800-172-03.14.17E
+  - NIST-800-172-03.14.18E
+  - NIST-800-172-03.14.19E
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - disable_strategy
+  - kernel_module_tipc_disabled
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-83853-2
+  - DISA-STIG-RHEL-09-231195
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - disable_strategy
+  - kernel_module_cramfs_disabled
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+
+- name: Ensure kernel module 'cramfs' is disabled
+  ansible.builtin.lineinfile:
+    create: true
+    dest: /etc/modprobe.d/cramfs.conf
+    regexp: install\s+cramfs
+    line: install cramfs /bin/false
+    mode: 420
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-83853-2
+  - DISA-STIG-RHEL-09-231195
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - disable_strategy
+  - kernel_module_cramfs_disabled
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+
+- name: Ensure kernel module 'cramfs' is blacklisted
+  ansible.builtin.lineinfile:
+    create: true
+    dest: /etc/modprobe.d/cramfs.conf
+    regexp: ^blacklist cramfs$
+    line: blacklist cramfs
+    mode: 420
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-83853-2
+  - DISA-STIG-RHEL-09-231195
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - disable_strategy
+  - kernel_module_cramfs_disabled
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-83952-2
+  - DISA-STIG-RHEL-09-213010
+  - NIST-800-53-SI-11(a)
+  - NIST-800-53-SI-11(b)
+  - disable_strategy
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+  - sysctl_kernel_dmesg_restrict
+
+- name: Restrict Access to Kernel Message Buffer - Set fact for sysctl paths
+  ansible.builtin.set_fact:
+    sysctl_paths:
+    - /etc/sysctl.d/
+    - /run/sysctl.d/
+    - /usr/local/lib/sysctl.d/
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-83952-2
+  - DISA-STIG-RHEL-09-213010
+  - NIST-800-53-SI-11(a)
+  - NIST-800-53-SI-11(b)
+  - disable_strategy
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+  - sysctl_kernel_dmesg_restrict
+
+- name: Restrict Access to Kernel Message Buffer - Find all files that contain kernel.dmesg_restrict
+  ansible.builtin.shell:
+    cmd: |-
+      set -o pipefail
+      find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*kernel.dmesg_restrict\s*=\s*.*$'
+    executable: /bin/bash
+  register: find_all_values
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-83952-2
+  - DISA-STIG-RHEL-09-213010
+  - NIST-800-53-SI-11(a)
+  - NIST-800-53-SI-11(b)
+  - disable_strategy
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+  - sysctl_kernel_dmesg_restrict
+
+- name: Restrict Access to Kernel Message Buffer - Find all files that set kernel.dmesg_restrict
+    to correct value
+  ansible.builtin.shell:
+    cmd: |-
+      set -o pipefail
+      find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*kernel.dmesg_restrict\s*=\s*1$'
+    executable: /bin/bash
+  register: find_correct_value
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-83952-2
+  - DISA-STIG-RHEL-09-213010
+  - NIST-800-53-SI-11(a)
+  - NIST-800-53-SI-11(b)
+  - disable_strategy
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+  - sysctl_kernel_dmesg_restrict
+
+- name: Restrict Access to Kernel Message Buffer - Comment out any occurrences of
+    kernel.dmesg_restrict from config files
+  ansible.builtin.replace:
+    path: '{{ item | split(":") | first }}'
+    regexp: ^[\s]*kernel.dmesg_restrict
+    replace: '#kernel.dmesg_restrict'
+  loop: '{{ find_all_values.stdout_lines }}'
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - find_correct_value.stdout_lines | length == 0 or find_all_values.stdout_lines
+    | length > find_correct_value.stdout_lines | length
+  tags:
+  - CCE-83952-2
+  - DISA-STIG-RHEL-09-213010
+  - NIST-800-53-SI-11(a)
+  - NIST-800-53-SI-11(b)
+  - disable_strategy
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+  - sysctl_kernel_dmesg_restrict
+
+- name: Restrict Access to Kernel Message Buffer - Check if /etc/sysctl.conf exists
+  ansible.builtin.stat:
+    path: /etc/sysctl.conf
+  register: sysctl_conf_stat
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-83952-2
+  - DISA-STIG-RHEL-09-213010
+  - NIST-800-53-SI-11(a)
+  - NIST-800-53-SI-11(b)
+  - disable_strategy
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+  - sysctl_kernel_dmesg_restrict
+
+- name: Restrict Access to Kernel Message Buffer - Comment out any occurrences of
+    kernel.dmesg_restrict from /etc/sysctl.conf
+  ansible.builtin.replace:
+    path: /etc/sysctl.conf
+    regexp: ^[\s]*kernel.dmesg_restrict
+    replace: '#kernel.dmesg_restrict'
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - sysctl_conf_stat.stat.exists
+  tags:
+  - CCE-83952-2
+  - DISA-STIG-RHEL-09-213010
+  - NIST-800-53-SI-11(a)
+  - NIST-800-53-SI-11(b)
+  - disable_strategy
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+  - sysctl_kernel_dmesg_restrict
+
+- name: Restrict Access to Kernel Message Buffer - Ensure sysctl kernel.dmesg_restrict
+    is set to 1
+  ansible.posix.sysctl:
+    name: kernel.dmesg_restrict
+    value: '1'
+    sysctl_file: /etc/sysctl.d/kernel_dmesg_restrict.conf
+    state: present
+    reload: true
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-83952-2
+  - DISA-STIG-RHEL-09-213010
+  - NIST-800-53-SI-11(a)
+  - NIST-800-53-SI-11(b)
+  - disable_strategy
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+  - sysctl_kernel_dmesg_restrict
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-83959-7
+  - DISA-STIG-RHEL-09-213015
+  - NIST-800-53-AC-6
+  - disable_strategy
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+  - sysctl_kernel_perf_event_paranoid
+
+- name: Disallow kernel profiling by unprivileged users - Set fact for sysctl paths
+  ansible.builtin.set_fact:
+    sysctl_paths:
+    - /etc/sysctl.d/
+    - /run/sysctl.d/
+    - /usr/local/lib/sysctl.d/
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-83959-7
+  - DISA-STIG-RHEL-09-213015
+  - NIST-800-53-AC-6
+  - disable_strategy
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+  - sysctl_kernel_perf_event_paranoid
+
+- name: Disallow kernel profiling by unprivileged users - Find all files that contain
+    kernel.perf_event_paranoid
+  ansible.builtin.shell:
+    cmd: |-
+      set -o pipefail
+      find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*kernel.perf_event_paranoid\s*=\s*.*$'
+    executable: /bin/bash
+  register: find_all_values
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-83959-7
+  - DISA-STIG-RHEL-09-213015
+  - NIST-800-53-AC-6
+  - disable_strategy
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+  - sysctl_kernel_perf_event_paranoid
+
+- name: Disallow kernel profiling by unprivileged users - Find all files that set
+    kernel.perf_event_paranoid to correct value
+  ansible.builtin.shell:
+    cmd: |-
+      set -o pipefail
+      find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*kernel.perf_event_paranoid\s*=\s*2$'
+    executable: /bin/bash
+  register: find_correct_value
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-83959-7
+  - DISA-STIG-RHEL-09-213015
+  - NIST-800-53-AC-6
+  - disable_strategy
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+  - sysctl_kernel_perf_event_paranoid
+
+- name: Disallow kernel profiling by unprivileged users - Comment out any occurrences
+    of kernel.perf_event_paranoid from config files
+  ansible.builtin.replace:
+    path: '{{ item | split(":") | first }}'
+    regexp: ^[\s]*kernel.perf_event_paranoid
+    replace: '#kernel.perf_event_paranoid'
+  loop: '{{ find_all_values.stdout_lines }}'
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - find_correct_value.stdout_lines | length == 0 or find_all_values.stdout_lines
+    | length > find_correct_value.stdout_lines | length
+  tags:
+  - CCE-83959-7
+  - DISA-STIG-RHEL-09-213015
+  - NIST-800-53-AC-6
+  - disable_strategy
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+  - sysctl_kernel_perf_event_paranoid
+
+- name: Disallow kernel profiling by unprivileged users - Check if /etc/sysctl.conf
+    exists
+  ansible.builtin.stat:
+    path: /etc/sysctl.conf
+  register: sysctl_conf_stat
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-83959-7
+  - DISA-STIG-RHEL-09-213015
+  - NIST-800-53-AC-6
+  - disable_strategy
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+  - sysctl_kernel_perf_event_paranoid
+
+- name: Disallow kernel profiling by unprivileged users - Comment out any occurrences
+    of kernel.perf_event_paranoid from /etc/sysctl.conf
+  ansible.builtin.replace:
+    path: /etc/sysctl.conf
+    regexp: ^[\s]*kernel.perf_event_paranoid
+    replace: '#kernel.perf_event_paranoid'
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - sysctl_conf_stat.stat.exists
+  tags:
+  - CCE-83959-7
+  - DISA-STIG-RHEL-09-213015
+  - NIST-800-53-AC-6
+  - disable_strategy
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+  - sysctl_kernel_perf_event_paranoid
+
+- name: Disallow kernel profiling by unprivileged users - Ensure sysctl kernel.perf_event_paranoid
+    is set to 2
+  ansible.posix.sysctl:
+    name: kernel.perf_event_paranoid
+    value: '2'
+    sysctl_file: /etc/sysctl.d/kernel_perf_event_paranoid.conf
+    state: present
+    reload: true
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-83959-7
+  - DISA-STIG-RHEL-09-213015
+  - NIST-800-53-AC-6
+  - disable_strategy
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+  - sysctl_kernel_perf_event_paranoid
+
+- name: 'Uninstall nfs-utils Package: Ensure nfs-utils is removed'
+  ansible.builtin.package:
+    name: nfs-utils
+    state: absent
+  tags:
+  - CCE-84243-5
+  - DISA-STIG-RHEL-09-215025
+  - disable_strategy
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - package_nfs-utils_removed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-87543-5
+  - DISA-STIG-RHEL-09-252025
+  - NIST-800-53-AU-12(1)
+  - NIST-800-53-AU-8(1)
+  - chronyd_client_only
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Disable chrony daemon from acting as server
+  block:
+
+  - name: Check for duplicate values
+    ansible.builtin.lineinfile:
+      path: /etc/chrony.conf
+      create: true
+      regexp: (?i)^\s*port\s+
+      mode: '0644'
+      state: absent
+    check_mode: true
+    changed_when: false
+    register: dupes
+
+  - name: Deduplicate values from /etc/chrony.conf
+    ansible.builtin.lineinfile:
+      path: /etc/chrony.conf
+      create: true
+      regexp: (?i)^\s*port\s+
+      mode: '0644'
+      state: absent
+    when: dupes.found is defined and dupes.found > 1
+
+  - name: Insert correct line to /etc/chrony.conf
+    ansible.builtin.lineinfile:
+      path: /etc/chrony.conf
+      create: true
+      regexp: (?i)^\s*port\s+
+      mode: '0644'
+      line: port 0
+      state: present
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - '"chrony" in ansible_facts.packages'
+  tags:
+  - CCE-87543-5
+  - DISA-STIG-RHEL-09-252025
+  - NIST-800-53-AU-12(1)
+  - NIST-800-53-AU-8(1)
+  - chronyd_client_only
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-86468-6
+  - DISA-STIG-RHEL-09-252030
+  - NIST-800-53-CM-7(1)
+  - chronyd_configure_local_socket
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Configure chrony-wait.service to use Unix socket - Check if chrony-wait.service
+    exists
+  ansible.builtin.stat:
+    path: /usr/lib/systemd/system/chrony-wait.service
+  register: chrony_wait_service
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - '"chrony" in ansible_facts.packages'
+  tags:
+  - CCE-86468-6
+  - DISA-STIG-RHEL-09-252030
+  - NIST-800-53-CM-7(1)
+  - chronyd_configure_local_socket
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Configure chrony-wait.service to use Unix socket - Replace chrony-wait.service
+    to use Unix socket (KCS 7064388)
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/chrony-wait.service
+    mode: '0644'
+    content: |
+      [Unit]
+      Description=Wait for chrony to synchronize system clock(KCS 7064388)
+      Documentation=man:chronyc(1)
+      After=chronyd.service
+      Requires=chronyd.service
+      Before=time-sync.target
+      Wants=time-sync.target
+
+      [Service]
+      Type=oneshot
+      # Wait for chronyd to update the clock and the remaining
+      # correction to be less than 0.1 seconds
+      ExecStart=/usr/bin/chronyc waitsync 0 0.1 0.0 1
+      # Wait for at most 3 minutes
+      TimeoutStartSec=180
+      RemainAfterExit=yes
+      StandardOutput=null
+
+      CapabilityBoundingSet=~CAP_AUDIT_CONTROL CAP_AUDIT_READ CAP_AUDIT_WRITE
+      CapabilityBoundingSet=~CAP_BLOCK_SUSPEND CAP_KILL CAP_LEASE CAP_LINUX_IMMUTABLE
+      CapabilityBoundingSet=~CAP_MAC_ADMIN CAP_MAC_OVERRIDE CAP_MKNOD CAP_SYS_ADMIN
+      CapabilityBoundingSet=~CAP_SYS_BOOT CAP_SYS_CHROOT CAP_SYS_MODULE CAP_SYS_PACCT
+      CapabilityBoundingSet=~CAP_SYS_PTRACE CAP_SYS_RAWIO CAP_SYS_TTY_CONFIG CAP_WAKE_ALARM
+      DevicePolicy=closed
+      #DynamicUser=yes
+      IPAddressAllow=localhost
+      IPAddressDeny=any
+      LockPersonality=yes
+      MemoryDenyWriteExecute=yes
+      PrivateDevices=yes
+      ProcSubset=pid
+      ProtectClock=yes
+      ProtectControlGroups=yes
+      ProtectHome=yes
+      ProtectHostname=yes
+      ProtectKernelLogs=yes
+      ProtectKernelModules=yes
+      ProtectKernelTunables=yes
+      ProtectProc=invisible
+      ProtectSystem=strict
+      RestrictAddressFamilies=AF_UNIX
+      RestrictNamespaces=yes
+      RestrictRealtime=yes
+      SystemCallArchitectures=native
+      SystemCallFilter=@system-service
+      SystemCallFilter=~@privileged @resources
+      UMask=0777
+
+      [Install]
+      WantedBy=multi-user.target
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - '"chrony" in ansible_facts.packages'
+  - chrony_wait_service.stat.exists
+  tags:
+  - CCE-86468-6
+  - DISA-STIG-RHEL-09-252030
+  - NIST-800-53-CM-7(1)
+  - chronyd_configure_local_socket
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Configure chrony-wait.service to use Unix socket - Reload systemd daemon and
+    enable chrony-wait.service
+  ansible.builtin.systemd:
+    name: chrony-wait.service
+    daemon_reload: true
+    enabled: true
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - '"chrony" in ansible_facts.packages'
+  - chrony_wait_service.stat.exists
+  tags:
+  - CCE-86468-6
+  - DISA-STIG-RHEL-09-252030
+  - NIST-800-53-CM-7(1)
+  - chronyd_configure_local_socket
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-88876-8
+  - DISA-STIG-RHEL-09-252030
+  - NIST-800-53-CM-7(1)
+  - chronyd_no_chronyc_network
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Disable network management of chrony daemon
+  block:
+
+  - name: Check for duplicate values
+    ansible.builtin.lineinfile:
+      path: /etc/chrony.conf
+      create: true
+      regexp: (?i)^\s*cmdport\s+
+      mode: '0644'
+      state: absent
+    check_mode: true
+    changed_when: false
+    register: dupes
+
+  - name: Deduplicate values from /etc/chrony.conf
+    ansible.builtin.lineinfile:
+      path: /etc/chrony.conf
+      create: true
+      regexp: (?i)^\s*cmdport\s+
+      mode: '0644'
+      state: absent
+    when: dupes.found is defined and dupes.found > 1
+
+  - name: Insert correct line to /etc/chrony.conf
+    ansible.builtin.lineinfile:
+      path: /etc/chrony.conf
+      create: true
+      regexp: (?i)^\s*cmdport\s+
+      mode: '0644'
+      line: cmdport 0
+      state: present
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - '"chrony" in ansible_facts.packages'
+  tags:
+  - CCE-88876-8
+  - DISA-STIG-RHEL-09-252030
+  - NIST-800-53-CM-7(1)
+  - chronyd_no_chronyc_network
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-84206-2
+  - DISA-STIG-RHEL-09-291025
+  - NIST-800-53-AU-2
+  - NIST-800-53-CM-8(3)
+  - NIST-800-53-IA-3
+  - configure_strategy
+  - configure_usbguard_auditbackend
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+
+- name: Check the current permissions of /etc/usbguard/usbguard-daemon.conf to preserve
+    them
+  ansible.builtin.stat:
+    path: /etc/usbguard/usbguard-daemon.conf
+  register: kvp_mode_stat
+  when:
+  - ( ansible_architecture != "s390x" and "kernel-core" in ansible_facts.packages
+    )
+  - '"usbguard" in ansible_facts.packages'
+  tags:
+  - CCE-84206-2
+  - DISA-STIG-RHEL-09-291025
+  - NIST-800-53-AU-2
+  - NIST-800-53-CM-8(3)
+  - NIST-800-53-IA-3
+  - configure_strategy
+  - configure_usbguard_auditbackend
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+
+- name: Log USBGuard daemon audit events using Linux Audit
+  block:
+
+  - name: Check for duplicate values
+    ansible.builtin.lineinfile:
+      path: /etc/usbguard/usbguard-daemon.conf
+      create: true
+      regexp: (?i)^[ \\t]*AuditBackend=
+      mode: '{{ kvp_mode_stat.stat.mode if kvp_mode_stat.stat.exists else ''0600''
+        }}'
+      state: absent
+    check_mode: true
+    changed_when: false
+    register: dupes
+
+  - name: Deduplicate values from /etc/usbguard/usbguard-daemon.conf
+    ansible.builtin.lineinfile:
+      path: /etc/usbguard/usbguard-daemon.conf
+      create: true
+      regexp: (?i)^[ \\t]*AuditBackend=
+      mode: '{{ kvp_mode_stat.stat.mode if kvp_mode_stat.stat.exists else ''0600''
+        }}'
+      state: absent
+    when: dupes.found is defined and dupes.found > 1
+
+  - name: Insert correct line to /etc/usbguard/usbguard-daemon.conf
+    ansible.builtin.lineinfile:
+      path: /etc/usbguard/usbguard-daemon.conf
+      create: true
+      regexp: (?i)^[ \\t]*AuditBackend=
+      mode: '{{ kvp_mode_stat.stat.mode if kvp_mode_stat.stat.exists else ''0600''
+        }}'
+      line: AuditBackend=LinuxAudit
+      state: present
+  when:
+  - ( ansible_architecture != "s390x" and "kernel-core" in ansible_facts.packages
+    )
+  - '"usbguard" in ansible_facts.packages'
+  tags:
+  - CCE-84206-2
+  - DISA-STIG-RHEL-09-291025
+  - NIST-800-53-AU-2
+  - NIST-800-53-CM-8(3)
+  - NIST-800-53-IA-3
+  - configure_strategy
+  - configure_usbguard_auditbackend
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-83651-0
+  - CJIS-5.4.1.1
+  - DISA-STIG-RHEL-09-212055
+  - NIST-800-171-03.03.03
+  - NIST-800-53-AC-17(1)
+  - NIST-800-53-AU-10
+  - NIST-800-53-AU-14(1)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-IR-5(1)
+  - PCI-DSS-Req-10.3
+  - PCI-DSSv4-10.7
+  - PCI-DSSv4-10.7.2
+  - grub2_audit_argument
+  - low_disruption
+  - low_severity
+  - medium_complexity
+  - reboot_required
+  - restrict_strategy
+
+- name: Check if audit argument is already present in /etc/default/grub
+  ansible.builtin.slurp:
+    src: /etc/default/grub
+  register: etc_default_grub
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - '"grub2-common" in ansible_facts.packages'
+  tags:
+  - CCE-83651-0
+  - CJIS-5.4.1.1
+  - DISA-STIG-RHEL-09-212055
+  - NIST-800-171-03.03.03
+  - NIST-800-53-AC-17(1)
+  - NIST-800-53-AU-10
+  - NIST-800-53-AU-14(1)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-IR-5(1)
+  - PCI-DSS-Req-10.3
+  - PCI-DSSv4-10.7
+  - PCI-DSSv4-10.7.2
+  - grub2_audit_argument
+  - low_disruption
+  - low_severity
+  - medium_complexity
+  - reboot_required
+  - restrict_strategy
+
+- name: Add audit argument to an empty or missing GRUB_CMDLINE_LINUX in /etc/default/grub
+  ansible.builtin.lineinfile:
+    path: /etc/default/grub
+    regexp: ^\s*GRUB_CMDLINE_LINUX=\s*"?\s*"?\s*$
+    line: GRUB_CMDLINE_LINUX="audit=1"
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - '"grub2-common" in ansible_facts.packages'
+  - (etc_default_grub['content'] | b64decode) is not search('(?m)^[ \t]*GRUB_CMDLINE_LINUX=[
+    \t]*"?[ \t]*[^"\s]')
+  tags:
+  - CCE-83651-0
+  - CJIS-5.4.1.1
+  - DISA-STIG-RHEL-09-212055
+  - NIST-800-171-03.03.03
+  - NIST-800-53-AC-17(1)
+  - NIST-800-53-AU-10
+  - NIST-800-53-AU-14(1)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-IR-5(1)
+  - PCI-DSS-Req-10.3
+  - PCI-DSSv4-10.7
+  - PCI-DSSv4-10.7.2
+  - grub2_audit_argument
+  - low_disruption
+  - low_severity
+  - medium_complexity
+  - reboot_required
+  - restrict_strategy
+
+- name: Check if audit argument is already present
+  ansible.builtin.command: /sbin/grubby --info=ALL
+  register: grubby_info
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - '"grub2-common" in ansible_facts.packages'
+  tags:
+  - CCE-83651-0
+  - CJIS-5.4.1.1
+  - DISA-STIG-RHEL-09-212055
+  - NIST-800-171-03.03.03
+  - NIST-800-53-AC-17(1)
+  - NIST-800-53-AU-10
+  - NIST-800-53-AU-14(1)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-IR-5(1)
+  - PCI-DSS-Req-10.3
+  - PCI-DSSv4-10.7
+  - PCI-DSSv4-10.7.2
+  - grub2_audit_argument
+  - low_disruption
+  - low_severity
+  - medium_complexity
+  - reboot_required
+  - restrict_strategy
+
+- name: Update grub defaults and the bootloader menu
+  ansible.builtin.command: /sbin/grubby --update-kernel=ALL --args="audit=1"
+  changed_when: true
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - '"grub2-common" in ansible_facts.packages'
+  - (grubby_info.stdout is not search('audit=1')) or ((etc_default_grub['content']
+    | b64decode) is not search('audit=1'))
+  tags:
+  - CCE-83651-0
+  - CJIS-5.4.1.1
+  - DISA-STIG-RHEL-09-212055
+  - NIST-800-171-03.03.03
+  - NIST-800-53-AC-17(1)
+  - NIST-800-53-AU-10
+  - NIST-800-53-AU-14(1)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-IR-5(1)
+  - PCI-DSS-Req-10.3
+  - PCI-DSSv4-10.7
+  - PCI-DSSv4-10.7.2
+  - grub2_audit_argument
+  - low_disruption
+  - low_severity
+  - medium_complexity
+  - reboot_required
+  - restrict_strategy
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-83652-8
+  - DISA-STIG-RHEL-09-653120
+  - NIST-800-171-03.03.01
+  - NIST-800-53-CM-6(a)
+  - PCI-DSSv4-10.7
+  - PCI-DSSv4-10.7.2
+  - grub2_audit_backlog_limit_argument
+  - low_disruption
+  - low_severity
+  - medium_complexity
+  - reboot_required
+  - restrict_strategy
+
+- name: Check if audit_backlog_limit argument is already present in /etc/default/grub
+  ansible.builtin.slurp:
+    src: /etc/default/grub
+  register: etc_default_grub
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - '"grub2-common" in ansible_facts.packages'
+  tags:
+  - CCE-83652-8
+  - DISA-STIG-RHEL-09-653120
+  - NIST-800-171-03.03.01
+  - NIST-800-53-CM-6(a)
+  - PCI-DSSv4-10.7
+  - PCI-DSSv4-10.7.2
+  - grub2_audit_backlog_limit_argument
+  - low_disruption
+  - low_severity
+  - medium_complexity
+  - reboot_required
+  - restrict_strategy
+
+- name: Add audit_backlog_limit argument to an empty or missing GRUB_CMDLINE_LINUX
+    in /etc/default/grub
+  ansible.builtin.lineinfile:
+    path: /etc/default/grub
+    regexp: ^\s*GRUB_CMDLINE_LINUX=\s*"?\s*"?\s*$
+    line: GRUB_CMDLINE_LINUX="audit_backlog_limit={{ var_audit_backlog_limit }}"
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - '"grub2-common" in ansible_facts.packages'
+  - (etc_default_grub['content'] | b64decode) is not search('(?m)^[ \t]*GRUB_CMDLINE_LINUX=[
+    \t]*"?[ \t]*[^"\s]')
+  tags:
+  - CCE-83652-8
+  - DISA-STIG-RHEL-09-653120
+  - NIST-800-171-03.03.01
+  - NIST-800-53-CM-6(a)
+  - PCI-DSSv4-10.7
+  - PCI-DSSv4-10.7.2
+  - grub2_audit_backlog_limit_argument
+  - low_disruption
+  - low_severity
+  - medium_complexity
+  - reboot_required
+  - restrict_strategy
+
+- name: Check if audit_backlog_limit argument is already present
+  ansible.builtin.command: /sbin/grubby --info=ALL
+  register: grubby_info
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - '"grub2-common" in ansible_facts.packages'
+  tags:
+  - CCE-83652-8
+  - DISA-STIG-RHEL-09-653120
+  - NIST-800-171-03.03.01
+  - NIST-800-53-CM-6(a)
+  - PCI-DSSv4-10.7
+  - PCI-DSSv4-10.7.2
+  - grub2_audit_backlog_limit_argument
+  - low_disruption
+  - low_severity
+  - medium_complexity
+  - reboot_required
+  - restrict_strategy
+
+- name: Update grub defaults and the bootloader menu
+  ansible.builtin.command: /sbin/grubby --update-kernel=ALL --args="audit_backlog_limit={{
+    var_audit_backlog_limit }}"
+  changed_when: true
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - '"grub2-common" in ansible_facts.packages'
+  - (grubby_info.stdout is not search('audit_backlog_limit=' ~ var_audit_backlog_limit))
+    or ((etc_default_grub['content'] | b64decode) is not search('audit_backlog_limit='
+    ~ var_audit_backlog_limit))
+  tags:
+  - CCE-83652-8
+  - DISA-STIG-RHEL-09-653120
+  - NIST-800-171-03.03.01
+  - NIST-800-53-CM-6(a)
+  - PCI-DSSv4-10.7
+  - PCI-DSSv4-10.7.2
+  - grub2_audit_backlog_limit_argument
+  - low_disruption
+  - low_severity
+  - medium_complexity
+  - reboot_required
+  - restrict_strategy
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-83696-5
+  - DISA-STIG-RHEL-09-653100
+  - NIST-800-53-AU-3
+  - NIST-800-53-CM-6
+  - auditd_log_format
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Resolve information before writing to audit logs
+  block:
+
+  - name: Check for duplicate values
+    ansible.builtin.lineinfile:
+      path: /etc/audit/auditd.conf
+      create: true
+      regexp: (?i)(?i)^\s*log_format\s*=\s*
+      mode: u-x,g-wx,o-rwx
+      state: absent
+    check_mode: true
+    changed_when: false
+    register: dupes
+
+  - name: Deduplicate values from /etc/audit/auditd.conf
+    ansible.builtin.lineinfile:
+      path: /etc/audit/auditd.conf
+      create: true
+      regexp: (?i)(?i)^\s*log_format\s*=\s*
+      mode: u-x,g-wx,o-rwx
+      state: absent
+    when: dupes.found is defined and dupes.found > 1
+
+  - name: Insert correct line to /etc/audit/auditd.conf
+    ansible.builtin.lineinfile:
+      path: /etc/audit/auditd.conf
+      create: true
+      regexp: (?i)(?i)^\s*log_format\s*=\s*
+      mode: u-x,g-wx,o-rwx
+      line: log_format = ENRICHED
+      state: present
+  when:
+  - '"audit" in ansible_facts.packages'
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-83696-5
+  - DISA-STIG-RHEL-09-653100
+  - NIST-800-53-AU-3
+  - NIST-800-53-CM-6
+  - auditd_log_format
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - restrict_strategy

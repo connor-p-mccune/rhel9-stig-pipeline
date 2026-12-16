@@ -1,0 +1,767 @@
+# GENERATED FILE. Do not edit by hand.
+# Built by scripts/build-role.py from ansible/remediate-full.yml
+# (scap-security-guide 0.1.83, DISA STIG for RHEL 9 V2R10),
+# minus the rules in ansible/excluded-rules.txt. To change it, change
+# those inputs and run the script again.
+# Contents: packages the STIG requires (all severities), installed first. 47 tasks for 24 rules.
+---
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-90843-4
+  - CJIS-5.10.1.3
+  - DISA-STIG-RHEL-09-651010
+  - NIST-800-171-03.03.01
+  - NIST-800-53-CM-6(a)
+  - PCI-DSS-Req-11.5
+  - PCI-DSSv4-11.5.2
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_aide_installed
+
+- name: Ensure aide is installed
+  ansible.builtin.package:
+    name: aide
+    state: present
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90843-4
+  - CJIS-5.10.1.3
+  - DISA-STIG-RHEL-09-651010
+  - NIST-800-171-03.03.01
+  - NIST-800-53-CM-6(a)
+  - PCI-DSS-Req-11.5
+  - PCI-DSSv4-11.5.2
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_aide_installed
+
+- name: Ensure crypto-policies is installed
+  ansible.builtin.package:
+    name: crypto-policies
+    state: present
+  tags:
+  - CCE-83442-4
+  - DISA-STIG-RHEL-09-215100
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_crypto-policies_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-83523-1
+  - DISA-STIG-RHEL-09-432010
+  - NIST-800-171-03.01.06
+  - NIST-800-53-CM-6(a)
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_sudo_installed
+
+- name: Ensure sudo is installed
+  ansible.builtin.package:
+    name: sudo
+    state: present
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-83523-1
+  - DISA-STIG-RHEL-09-432010
+  - NIST-800-171-03.01.06
+  - NIST-800-53-CM-6(a)
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_sudo_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-83494-5
+  - DISA-STIG-RHEL-09-215080
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_gnutls-utils_installed
+
+- name: Ensure gnutls-utils is installed
+  ansible.builtin.package:
+    name: gnutls-utils
+    state: present
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-83494-5
+  - DISA-STIG-RHEL-09-215080
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_gnutls-utils_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-89706-6
+  - DISA-STIG-RHEL-09-215085
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_nss-tools_installed
+
+- name: Ensure nss-tools is installed
+  ansible.builtin.package:
+    name: nss-tools
+    state: present
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-89706-6
+  - DISA-STIG-RHEL-09-215085
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_nss-tools_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-83504-1
+  - DISA-STIG-RHEL-09-215090
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - package_rng-tools_installed
+
+- name: Ensure rng-tools is installed
+  ansible.builtin.package:
+    name: rng-tools
+    state: present
+  when: ( "kernel-core" in ansible_facts.packages )
+  tags:
+  - CCE-83504-1
+  - DISA-STIG-RHEL-09-215090
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - package_rng-tools_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-83506-6
+  - DISA-STIG-RHEL-09-215010
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_subscription-manager_installed
+
+- name: Ensure subscription-manager is installed
+  ansible.builtin.package:
+    name: subscription-manager
+    state: present
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-83506-6
+  - DISA-STIG-RHEL-09-215010
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_subscription-manager_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-83595-9
+  - DISA-STIG-RHEL-09-611185
+  - NIST-800-53-CM-6(a)
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_opensc_installed
+
+- name: Ensure opensc is installed
+  ansible.builtin.package:
+    name: opensc
+    state: present
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-83595-9
+  - DISA-STIG-RHEL-09-611185
+  - NIST-800-53-CM-6(a)
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_opensc_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-86280-5
+  - DISA-STIG-RHEL-09-611175
+  - NIST-800-53-CM-6(a)
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_pcsc-lite_installed
+
+- name: Ensure pcsc-lite is installed
+  ansible.builtin.package:
+    name: pcsc-lite
+    state: present
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-86280-5
+  - DISA-STIG-RHEL-09-611175
+  - NIST-800-53-CM-6(a)
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_pcsc-lite_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-83987-8
+  - DISA-STIG-RHEL-09-652015
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_rsyslog-gnutls_installed
+
+- name: Ensure rsyslog-gnutls is installed
+  ansible.builtin.package:
+    name: rsyslog-gnutls
+    state: present
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-83987-8
+  - DISA-STIG-RHEL-09-652015
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_rsyslog-gnutls_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-84063-7
+  - DISA-STIG-RHEL-09-652010
+  - NIST-800-53-CM-6(a)
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_rsyslog_installed
+
+- name: Ensure rsyslog is installed
+  ansible.builtin.package:
+    name: rsyslog
+    state: present
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84063-7
+  - DISA-STIG-RHEL-09-652010
+  - NIST-800-53-CM-6(a)
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_rsyslog_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-84021-5
+  - DISA-STIG-RHEL-09-251010
+  - NIST-800-171-03.13.01
+  - NIST-800-171-03.13.06
+  - NIST-800-172-03.12.04E
+  - NIST-800-172-03.13.04E
+  - NIST-800-172-03.13.09E
+  - NIST-800-172-03.13.10E
+  - NIST-800-172-03.13.15E
+  - NIST-800-53-CM-6(a)
+  - PCI-DSSv4-1.2
+  - PCI-DSSv4-1.2.1
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_firewalld_installed
+
+- name: Ensure firewalld is installed
+  ansible.builtin.package:
+    name: firewalld
+    state: present
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84021-5
+  - DISA-STIG-RHEL-09-251010
+  - NIST-800-171-03.13.01
+  - NIST-800-171-03.13.06
+  - NIST-800-172-03.12.04E
+  - NIST-800-172-03.13.04E
+  - NIST-800-172-03.13.09E
+  - NIST-800-172-03.13.10E
+  - NIST-800-172-03.13.15E
+  - NIST-800-53-CM-6(a)
+  - PCI-DSSv4-1.2
+  - PCI-DSSv4-1.2.1
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_firewalld_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-84068-6
+  - DISA-STIG-RHEL-09-252065
+  - NIST-800-53-CM-6(a)
+  - PCI-DSS-Req-4.1
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_libreswan_installed
+
+- name: Ensure libreswan is installed
+  ansible.builtin.package:
+    name: libreswan
+    state: present
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84068-6
+  - DISA-STIG-RHEL-09-252065
+  - NIST-800-53-CM-6(a)
+  - PCI-DSS-Req-4.1
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_libreswan_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-84070-2
+  - DISA-STIG-RHEL-09-431030
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_policycoreutils-python-utils_installed
+
+- name: Ensure policycoreutils-python-utils is installed
+  ansible.builtin.package:
+    name: policycoreutils-python-utils
+    state: present
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84070-2
+  - DISA-STIG-RHEL-09-431030
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_policycoreutils-python-utils_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-84071-0
+  - DISA-STIG-RHEL-09-431025
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - package_policycoreutils_installed
+
+- name: Ensure policycoreutils is installed
+  ansible.builtin.package:
+    name: policycoreutils
+    state: present
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84071-0
+  - DISA-STIG-RHEL-09-431025
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - low_severity
+  - no_reboot_needed
+  - package_policycoreutils_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-84224-5
+  - DISA-STIG-RHEL-09-433010
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SI-4(22)
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_fapolicyd_installed
+
+- name: Ensure fapolicyd is installed
+  ansible.builtin.package:
+    name: fapolicyd
+    state: present
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84224-5
+  - DISA-STIG-RHEL-09-433010
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SI-4(22)
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_fapolicyd_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-85984-3
+  - DISA-STIG-RHEL-09-215101
+  - NIST-800-171-03.03.04
+  - NIST-800-172-03.03.02E
+  - PCI-DSSv4-10.5
+  - PCI-DSSv4-10.5.1
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_postfix_installed
+
+- name: Ensure postfix is installed
+  ansible.builtin.package:
+    name: postfix
+    state: present
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-85984-3
+  - DISA-STIG-RHEL-09-215101
+  - NIST-800-171-03.03.04
+  - NIST-800-172-03.03.02E
+  - PCI-DSSv4-10.5
+  - PCI-DSSv4-10.5.1
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_postfix_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-86608-7
+  - DISA-STIG-RHEL-09-215095
+  - NIST-800-53-CM-3(5)
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_s-nail_installed
+
+- name: Ensure s-nail is installed
+  ansible.builtin.package:
+    name: s-nail
+    state: present
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-86608-7
+  - DISA-STIG-RHEL-09-215095
+  - NIST-800-53-CM-3(5)
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_s-nail_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-84215-3
+  - DISA-STIG-RHEL-09-252010
+  - NIST-800-171-03.03.02
+  - PCI-DSS-Req-10.4
+  - PCI-DSSv4-10.6
+  - PCI-DSSv4-10.6.1
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_chrony_installed
+
+- name: Ensure chrony is installed
+  ansible.builtin.package:
+    name: chrony
+    state: present
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84215-3
+  - DISA-STIG-RHEL-09-252010
+  - NIST-800-171-03.03.02
+  - PCI-DSS-Req-10.4
+  - PCI-DSSv4-10.6
+  - PCI-DSSv4-10.6.1
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_chrony_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-90836-8
+  - DISA-STIG-RHEL-09-255020
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_openssh-clients_installed
+
+- name: Ensure openssh-clients is installed
+  ansible.builtin.package:
+    name: openssh-clients
+    state: present
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90836-8
+  - DISA-STIG-RHEL-09-255020
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_openssh-clients_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-90823-6
+  - DISA-STIG-RHEL-09-255010
+  - NIST-800-53-CM-6(a)
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_openssh-server_installed
+
+- name: Ensure openssh-server is installed
+  ansible.builtin.package:
+    name: openssh-server
+    state: present
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90823-6
+  - DISA-STIG-RHEL-09-255010
+  - NIST-800-53-CM-6(a)
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_openssh-server_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-84203-9
+  - DISA-STIG-RHEL-09-291015
+  - NIST-800-53-CM-8(3)
+  - NIST-800-53-IA-3
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_usbguard_installed
+
+- name: Ensure usbguard is installed
+  ansible.builtin.package:
+    name: usbguard
+    state: present
+  when: ( ansible_architecture != "s390x" and "kernel-core" in ansible_facts.packages
+    )
+  tags:
+  - CCE-84203-9
+  - DISA-STIG-RHEL-09-291015
+  - NIST-800-53-CM-8(3)
+  - NIST-800-53-IA-3
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_usbguard_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-83648-6
+  - DISA-STIG-RHEL-09-653130
+  - PCI-DSSv4-10.3
+  - PCI-DSSv4-10.3.3
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_audispd-plugins_installed
+
+- name: Ensure audispd-plugins is installed
+  ansible.builtin.package:
+    name: audispd-plugins
+    state: present
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-83648-6
+  - DISA-STIG-RHEL-09-653130
+  - PCI-DSSv4-10.3
+  - PCI-DSSv4-10.3.3
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_audispd-plugins_installed
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-83649-4
+  - DISA-STIG-RHEL-09-653010
+  - NIST-800-171-03.03.01
+  - NIST-800-53-AC-7(a)
+  - NIST-800-53-AU-12(2)
+  - NIST-800-53-AU-14
+  - NIST-800-53-AU-2(a)
+  - NIST-800-53-AU-7(1)
+  - NIST-800-53-AU-7(2)
+  - NIST-800-53-CM-6(a)
+  - PCI-DSS-Req-10.1
+  - PCI-DSSv4-10.2
+  - PCI-DSSv4-10.2.1
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_audit_installed
+
+- name: Ensure audit is installed
+  ansible.builtin.package:
+    name: audit
+    state: present
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-83649-4
+  - DISA-STIG-RHEL-09-653010
+  - NIST-800-171-03.03.01
+  - NIST-800-53-AC-7(a)
+  - NIST-800-53-AU-12(2)
+  - NIST-800-53-AU-14
+  - NIST-800-53-AU-2(a)
+  - NIST-800-53-AU-7(1)
+  - NIST-800-53-AU-7(2)
+  - NIST-800-53-CM-6(a)
+  - PCI-DSS-Req-10.1
+  - PCI-DSSv4-10.2
+  - PCI-DSSv4-10.2.1
+  - enable_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - package_audit_installed

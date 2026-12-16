@@ -131,7 +131,7 @@ verify_and_reboot_instructions() {
     exit 1
   fi
 
-  # 3. The STIG switches the server to the FIPS:STIG encryption policy, which
+  # 3. The STIG switches the server to the FIPS encryption policy, which
   #    limits the kinds of login keys SSH accepts. FIPS-approved key types
   #    (RSA, ECDSA) keep working; Ed25519 does not. "sshd -T" prints the
   #    settings SSH will actually use. We check every key in

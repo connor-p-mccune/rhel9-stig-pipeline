@@ -6,7 +6,8 @@ WHAT THIS DOES (plain language)
 Puts the scans side by side: the baseline (before any fixes), the hardened
 scan (after remediate.sh and a reboot), and, once they exist, the tailored
 scan (the same hardened server scored against the STIG minus the documented
-exclusions) and the scan of a fresh server launched from the golden image.
+exclusions), the scan after the stig_baseline role ran on that server, and the
+scan of a fresh server launched from the golden image.
 It prints the table and saves the same table as Markdown in
 reports/comparison.md, ready to paste into the README.
 
@@ -35,6 +36,7 @@ AFTER = ("hardened", "Hardened")
 # Scans that get their own column only once they exist.
 OPTIONAL = [
     ("tailored", "Tailored"),
+    ("role", "After role"),
     ("from-ami", "From image"),
 ]
 
@@ -124,6 +126,11 @@ def main():
                 f"{(data.get('start_time') or '')[:10]} against the STIG minus "
                 f"{excluded} documented exclusions (docs/exclusions-register.md). "
                 "The gap between Hardened and Tailored comes from exclusions, not fixes."
+            )
+        elif label == "role":
+            notes.append(
+                f"After role: the same server after the stig_baseline Ansible role ran on it, "
+                f"scanned {(data.get('start_time') or '')[:10]} with the same tailoring file."
             )
         elif label == "from-ami":
             notes.append(

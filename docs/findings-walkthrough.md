@@ -56,15 +56,15 @@ CAT I · RHEL-09-671010
 ## 2. `configure_crypto_policy`: Configure System Cryptography Policy
 CAT I · RHEL-09-215105
 
-**What it wants:** the server's system-wide encryption policy set to `FIPS:STIG`, which allows only the strictest, government-approved algorithms.
+**What it wants:** the server's system-wide encryption policy set to `FIPS`, which allows only the strictest, government-approved algorithms.
 
 **Why DISA cares:** RHEL has one central switch that controls which algorithms every program (SSH, web servers, and so on) is allowed to use. If that switch is left on a permissive setting, weak algorithms stay available.
 
-**How the scanner checked it:** it compared the active policy (`/etc/crypto-policies/config` and the generated files in `/etc/crypto-policies/back-ends/`) with `FIPS:STIG`.
+**How the scanner checked it:** it compared the active policy (`/etc/crypto-policies/config` and the generated files in `/etc/crypto-policies/back-ends/`) with `FIPS`.
 
-**What the automatic fix will do:** run `update-crypto-policies --set FIPS:STIG`. The rule itself warns that the server needs a reboot for this to fully take effect.
+**What the automatic fix will do:** run `update-crypto-policies --set FIPS`. The rule itself warns that the server needs a reboot for this to fully take effect.
 
-**Safe to auto-fix on a cloud server?** Careful. This changes which login keys SSH accepts. The first remediation run confirmed that the `FIPS:STIG` policy on its own (without full FIPS mode) drops `ssh-ed25519` from the accepted key types, so an Ed25519 login key stops working after a reboot. This project logs in with an RSA 4096 key instead, the one type that both AWS key pairs and this policy accept. `scripts/remediate.sh` checks the accepted key types with `sudo sshd -T` before allowing a reboot.
+**Safe to auto-fix on a cloud server?** Careful. This changes which login keys SSH accepts. The first remediation run confirmed that the `FIPS` policy on its own (without full FIPS mode) drops `ssh-ed25519` from the accepted key types, so an Ed25519 login key stops working after a reboot. This project logs in with an RSA 4096 key instead, the one type that both AWS key pairs and this policy accept. `scripts/remediate.sh` checks the accepted key types with `sudo sshd -T` before allowing a reboot.
 
 ---
 

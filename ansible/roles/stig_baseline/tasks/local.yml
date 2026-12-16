@@ -1,0 +1,26 @@
+---
+# ansible/roles/stig_baseline/tasks/local.yml
+#
+# Fixes written by hand for STIG rules whose content has no Ansible fix.
+# Each task carries the same kinds of tags as the generated ones (rule ID,
+# severity, STIG ID), so --tags and --skip-tags work the same way.
+
+# use_pam_wheel_for_su (CAT II, RHEL-09-432035)
+# The STIG wants only members of the wheel group to be able to use "su".
+# The STIG content's only fix is a shell script, so the generated playbook
+# has nothing to run. RHEL ships the line commented out in /etc/pam.d/su;
+# this uncomments it (or adds it after pam_rootok if it's missing).
+# Safe here: administration uses sudo, not su, and root (which pam_rootok
+# lets through first) is unaffected.
+- name: Restrict su to members of the wheel group
+  ansible.builtin.lineinfile:
+    path: /etc/pam.d/su
+    regexp: '^#?\s*auth\s+required\s+pam_wheel\.so'
+    line: "auth\t\trequired\tpam_wheel.so use_uid"
+    insertafter: '^auth\s+sufficient\s+pam_rootok\.so'
+    state: present
+  tags:
+    - CCE-90085-2
+    - DISA-STIG-RHEL-09-432035
+    - medium_severity
+    - use_pam_wheel_for_su

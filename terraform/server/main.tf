@@ -122,7 +122,7 @@ data "aws_vpc" "default" {
 # -----------------------------------------------------------------------------
 resource "aws_key_pair" "stig_lab" {
   key_name   = "stig-lab"
-  # RSA 4096, not Ed25519: the STIG's FIPS:STIG crypto policy stops SSH from
+  # RSA 4096, not Ed25519: the STIG's FIPS crypto policy stops SSH from
   # accepting Ed25519 keys, and AWS key pairs only accept RSA or Ed25519.
   # RSA is the one type both allow. See docs/decisions.md.
   public_key = file(pathexpand("~/.ssh/stig-lab-rsa.pub"))

@@ -1,0 +1,41 @@
+# scripts/lint-requirements.txt
+#
+# Exact versions for the ansible-lint environment scripts/lint.sh builds in
+# ~/.venv-lint. ansible-lint 6.22.2 is the newest release that runs on RHEL 9's
+# Python 3.9. Pinning everything means the lint result can't change because a
+# dependency released a new version.
+ansible-compat==24.10.0
+ansible-core==2.15.13
+ansible-lint==6.22.2
+attrs==26.1.0
+black==25.11.0
+bracex==2.6
+cffi==2.0.0
+click==8.1.8
+cryptography==51.0.1
+filelock==3.19.1
+importlib-resources==5.0.7
+jinja2==3.1.6
+jsonschema==4.25.1
+jsonschema-specifications==2025.9.1
+markdown-it-py==3.0.0
+markupsafe==3.0.4
+mdurl==0.1.2
+mypy-extensions==1.1.0
+packaging==26.3
+pathspec==1.1.1
+platformdirs==4.4.0
+pycparser==2.23
+pygments==2.21.0
+pytokens==0.4.1
+pyyaml==6.0.3
+referencing==0.36.2
+resolvelib==1.0.1
+rich==15.0.0
+rpds-py==0.27.1
+ruamel-yaml==0.19.1
+subprocess-tee==0.4.2
+tomli==2.5.0
+typing-extensions==4.16.0
+wcmatch==10.1
+yamllint==1.37.1

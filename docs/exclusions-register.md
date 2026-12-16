@@ -40,7 +40,7 @@ The other 6 failing rules are **open findings**, not exceptions. They can be fix
 - **Bucket:** A
 - **What the rule wants:** The kernel running in FIPS mode, so only FIPS 140-validated cryptography is used.
 - **Why it's not applied here:** On RHEL 9, FIPS mode has to be on from the moment of installation (the installer booted with `fips=1`) so that every key is generated with approved algorithms. Red Hat doesn't support switching an installed system to FIPS mode, and the STIG content has no automatic fix. It calls a failure on an installed system a permanent finding. This server comes from Red Hat's standard AWS image, which isn't installed in FIPS mode.
-- **Compensating control:** The system-wide crypto policy is `FIPS:STIG` (`configure_crypto_policy` passes), so OpenSSL, SSH, and the other system libraries only allow FIPS-approved algorithms and key sizes. SSH ciphers and MACs follow that policy (`harden_sshd_ciphers_openssh_conf_crypto_policy` passes), and AIDE uses FIPS-approved hashes (`aide_use_fips_hashes` passes). What's still missing is the crypto modules running in their validated mode, with self-tests and the kernel refusing anything unapproved.
+- **Compensating control:** The system-wide crypto policy is `FIPS` (`configure_crypto_policy` passes; recorded in `reports/tailored/compensating-controls.txt`), so OpenSSL, SSH, and the other system libraries only allow FIPS-approved algorithms and key sizes. SSH ciphers and MACs follow that policy (`harden_sshd_ciphers_openssh_conf_crypto_policy` passes), and AIDE uses FIPS-approved hashes (`aide_use_fips_hashes` passes). What's still missing is the crypto modules running in their validated mode, with self-tests and the kernel refusing anything unapproved.
 - **Correct fix in a real deployment:** Build the image from an installation booted with `fips=1`, for example with Red Hat Image Builder (FIPS enabled in the blueprint) or a Kickstart install, then run this pipeline on top of it.
 - **Accepted risk:** Medium. Algorithms are already restricted, but any system handling controlled unclassified information must use validated modules. That's acceptable here only because the lab holds no data.
 
@@ -251,7 +251,7 @@ These rules still fail, but they can be fixed and will be. They stay in the tail
 | `accounts_password_set_min_life_existing` | II | Same as above. | Full-profile Ansible role |
 | `use_pam_wheel_for_su` | II | The STIG content's only fix for this is a shell script, with no Ansible version, so the generated playbook had nothing to run. It's safe to apply here: administration uses sudo, not su. | One added task in the Ansible role (`auth required pam_wheel.so use_uid` in `/etc/pam.d/su`) |
 
-**Target:** closed by the Ansible role in the next build step, then confirmed with a new scan.
+**Target:** closed by the `stig_baseline` Ansible role (`ansible/roles/stig_baseline`, with the hand-written `use_pam_wheel_for_su` fix in `tasks/local.yml`), then confirmed by the scan in `reports/role/`.
 
 ## Passing on paper
 

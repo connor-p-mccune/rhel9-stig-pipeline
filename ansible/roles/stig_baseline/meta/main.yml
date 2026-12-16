@@ -1,0 +1,27 @@
+---
+# ansible/roles/stig_baseline/meta/main.yml
+#
+# Information about the role itself: what it is, what it runs on, and the
+# oldest Ansible it works with.
+galaxy_info:
+  role_name: stig_baseline
+  namespace: connor_p_mccune
+  author: Connor McCune
+  description: >-
+    Applies the DISA STIG for Red Hat Enterprise Linux 9 (V2R10), minus the
+    rules documented in docs/exclusions-register.md.
+  # The generated tasks come from the ComplianceAsCode project
+  # (scap-security-guide), which is licensed BSD-3-Clause.
+  license: BSD-3-Clause
+  min_ansible_version: "2.14"
+  platforms:
+    - name: EL
+      versions:
+        - "9"
+  galaxy_tags:
+    - stig
+    - security
+    - compliance
+    - hardening
+    - rhel
+dependencies: []

@@ -1,0 +1,8 @@
+---
+# ansible/roles/stig_baseline/handlers/main.yml
+#
+# Handlers are tasks that run once at the end, only if something "notified"
+# them (for example, restart a service after its config changed). The
+# generated STIG tasks don't use handlers: each one applies its own change
+# directly. The file is kept so the role has the standard layout.
+[]

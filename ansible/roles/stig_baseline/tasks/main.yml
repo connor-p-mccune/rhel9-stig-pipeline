@@ -1,0 +1,44 @@
+---
+# ansible/roles/stig_baseline/tasks/main.yml
+#
+# The order the role applies the STIG in. The task files marked GENERATED are
+# built by scripts/build-role.py from the playbook OpenSCAP generates for the
+# STIG profile. local.yml is written by hand.
+#
+# Tags let you run part of the role, for example:
+#   ansible-playbook site.yml --tags cat1          # CAT I only
+#   ansible-playbook site.yml --skip-tags cat3     # everything except CAT III
+#   ansible-playbook site.yml --tags sshd_set_idle_timeout   # one rule
+# Selecting with cat1/cat2/cat3 runs those files only. To select by severity
+# across every file (packages.yml included), use the generated tags
+# high_severity, medium_severity and low_severity.
+
+# 1. Install every package the STIG requires first. Many later tasks only
+#    run "when package X is installed", so on a fresh server they'd be
+#    skipped if their package came later in the run.
+- name: Install the packages the STIG requires
+  ansible.builtin.import_tasks: packages.yml
+  tags: [packages]
+
+# 2. Everything else, most severe first, in the order the STIG content uses.
+- name: Apply CAT I (high severity) rules
+  ansible.builtin.import_tasks: cat1.yml
+  tags: [cat1, high]
+
+- name: Apply CAT II (medium severity) rules
+  ansible.builtin.import_tasks: cat2.yml
+  tags: [cat2, medium]
+
+- name: Apply CAT III (low severity) rules
+  ansible.builtin.import_tasks: cat3.yml
+  tags: [cat3, low]
+
+# 3. The few rules the STIG content gives no severity.
+- name: Apply rules with no severity rating
+  ansible.builtin.import_tasks: unrated.yml
+  tags: [unrated]
+
+# 4. Fixes written by hand, for rules whose STIG content has no Ansible fix.
+- name: Apply hand-written fixes
+  ansible.builtin.import_tasks: local.yml
+  tags: [local]

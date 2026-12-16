@@ -1,0 +1,22 @@
+---
+# .ansible-lint
+#
+# Settings for ansible-lint (run by scripts/lint.sh, and later by the GitHub
+# checks).
+#
+# Hand-written Ansible in this repo is linted with every rule.
+#
+# Not linted at all: the two raw playbooks OpenSCAP generated. They're kept
+# as a record of exactly what scripts/remediate.sh ran; nothing runs them
+# now, and their style is OpenSCAP's.
+#
+# Linted with exceptions: the role's GENERATED files (built by
+# scripts/build-role.py from the STIG content). They're copied task for task
+# from OpenSCAP's output so every task still traces back to its STIG rule, and
+# "fixing" their style would mean hand-editing ~2,000 generated tasks that are
+# rebuilt every time the STIG content updates. .ansible-lint-ignore lists, file
+# by file, the style rules they're exempt from. Any other rule still fails the
+# lint, and the hand-written role files have no exceptions.
+exclude_paths:
+  - ansible/remediate-from-results.yml
+  - ansible/remediate-full.yml

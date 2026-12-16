@@ -1,0 +1,32 @@
+# .ansible-lint-ignore
+#
+# Style rules the role's GENERATED files are exempt from (see .ansible-lint
+# for why). One line per file and rule. Matching findings are shown as warnings, not failures.
+# Only scripts/build-role.py output is listed here. Regenerate this list
+# only when a STIG content update makes the generated files trip a new rule,
+# and check that rule is about style, not behavior, before adding it.
+
+ansible/roles/stig_baseline/defaults/main.yml var-naming[no-role-prefix]
+ansible/roles/stig_baseline/defaults/main.yml yaml[empty-lines]
+ansible/roles/stig_baseline/defaults/main.yml yaml[line-length]
+ansible/roles/stig_baseline/tasks/packages.yml fqcn[action-core]
+ansible/roles/stig_baseline/tasks/packages.yml yaml[indentation]
+ansible/roles/stig_baseline/tasks/cat1.yml command-instead-of-module
+ansible/roles/stig_baseline/tasks/cat1.yml fqcn[action-core]
+ansible/roles/stig_baseline/tasks/cat1.yml jinja[spacing]
+ansible/roles/stig_baseline/tasks/cat1.yml key-order[task]
+ansible/roles/stig_baseline/tasks/cat1.yml yaml[indentation]
+ansible/roles/stig_baseline/tasks/cat2.yml command-instead-of-module
+ansible/roles/stig_baseline/tasks/cat2.yml fqcn[action-core]
+ansible/roles/stig_baseline/tasks/cat2.yml jinja[spacing]
+ansible/roles/stig_baseline/tasks/cat2.yml key-order[task]
+ansible/roles/stig_baseline/tasks/cat2.yml name[template]
+ansible/roles/stig_baseline/tasks/cat2.yml no-free-form
+ansible/roles/stig_baseline/tasks/cat2.yml yaml[indentation]
+ansible/roles/stig_baseline/tasks/cat2.yml yaml[line-length]
+ansible/roles/stig_baseline/tasks/cat3.yml fqcn[action-core]
+ansible/roles/stig_baseline/tasks/cat3.yml key-order[task]
+ansible/roles/stig_baseline/tasks/cat3.yml yaml[indentation]
+ansible/roles/stig_baseline/tasks/unrated.yml fqcn[action-core]
+ansible/roles/stig_baseline/tasks/unrated.yml yaml[indentation]
+ansible/roles/stig_baseline/tasks/unrated.yml yaml[line-length]

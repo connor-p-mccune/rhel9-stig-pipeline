@@ -1,0 +1,796 @@
+# GENERATED FILE. Do not edit by hand.
+# Built by scripts/build-role.py from ansible/remediate-full.yml
+# (scap-security-guide 0.1.83, DISA STIG for RHEL 9 V2R10),
+# minus the rules in ansible/excluded-rules.txt. To change it, change
+# those inputs and run the script again.
+# Contents: rules the STIG content gives no severity. 30 tasks for 4 rules.
+---
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-84000-9
+  - DISA-STIG-RHEL-09-253025
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5(3)(a)
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_conf_all_log_martians
+  - unknown_severity
+
+- name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Set
+    fact for sysctl paths
+  ansible.builtin.set_fact:
+    sysctl_paths:
+    - /etc/sysctl.d/
+    - /run/sysctl.d/
+    - /usr/local/lib/sysctl.d/
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84000-9
+  - DISA-STIG-RHEL-09-253025
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5(3)(a)
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_conf_all_log_martians
+  - unknown_severity
+
+- name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Find
+    all files that contain net.ipv4.conf.all.log_martians
+  ansible.builtin.shell:
+    cmd: |-
+      set -o pipefail
+      find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*net.ipv4.conf.all.log_martians\s*=\s*.*$'
+    executable: /bin/bash
+  register: find_all_values
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84000-9
+  - DISA-STIG-RHEL-09-253025
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5(3)(a)
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_conf_all_log_martians
+  - unknown_severity
+
+- name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Find
+    all files that set net.ipv4.conf.all.log_martians to correct value
+  ansible.builtin.shell:
+    cmd: |-
+      set -o pipefail
+      find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*net.ipv4.conf.all.log_martians\s*=\s*{{ sysctl_net_ipv4_conf_all_log_martians_value }}$'
+    executable: /bin/bash
+  register: find_correct_value
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84000-9
+  - DISA-STIG-RHEL-09-253025
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5(3)(a)
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_conf_all_log_martians
+  - unknown_severity
+
+- name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Comment
+    out any occurrences of net.ipv4.conf.all.log_martians from config files
+  ansible.builtin.replace:
+    path: '{{ item | split(":") | first }}'
+    regexp: ^[\s]*net.ipv4.conf.all.log_martians
+    replace: '#net.ipv4.conf.all.log_martians'
+  loop: '{{ find_all_values.stdout_lines }}'
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - find_correct_value.stdout_lines | length == 0 or find_all_values.stdout_lines
+    | length > find_correct_value.stdout_lines | length
+  tags:
+  - CCE-84000-9
+  - DISA-STIG-RHEL-09-253025
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5(3)(a)
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_conf_all_log_martians
+  - unknown_severity
+
+- name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Check
+    if /etc/sysctl.conf exists
+  ansible.builtin.stat:
+    path: /etc/sysctl.conf
+  register: sysctl_conf_stat
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84000-9
+  - DISA-STIG-RHEL-09-253025
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5(3)(a)
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_conf_all_log_martians
+  - unknown_severity
+
+- name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Comment
+    out any occurrences of net.ipv4.conf.all.log_martians from /etc/sysctl.conf
+  ansible.builtin.replace:
+    path: /etc/sysctl.conf
+    regexp: ^[\s]*net.ipv4.conf.all.log_martians
+    replace: '#net.ipv4.conf.all.log_martians'
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - sysctl_conf_stat.stat.exists
+  tags:
+  - CCE-84000-9
+  - DISA-STIG-RHEL-09-253025
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5(3)(a)
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_conf_all_log_martians
+  - unknown_severity
+
+- name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces - Ensure
+    sysctl net.ipv4.conf.all.log_martians is set
+  ansible.posix.sysctl:
+    name: net.ipv4.conf.all.log_martians
+    value: '{{ sysctl_net_ipv4_conf_all_log_martians_value }}'
+    sysctl_file: /etc/sysctl.d/net_ipv4_conf_all_log_martians.conf
+    state: present
+    reload: true
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84000-9
+  - DISA-STIG-RHEL-09-253025
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5(3)(a)
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_conf_all_log_martians
+  - unknown_severity
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-84014-0
+  - DISA-STIG-RHEL-09-253030
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5(3)(a)
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_conf_default_log_martians
+  - unknown_severity
+
+- name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default
+    - Set fact for sysctl paths
+  ansible.builtin.set_fact:
+    sysctl_paths:
+    - /etc/sysctl.d/
+    - /run/sysctl.d/
+    - /usr/local/lib/sysctl.d/
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84014-0
+  - DISA-STIG-RHEL-09-253030
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5(3)(a)
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_conf_default_log_martians
+  - unknown_severity
+
+- name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default
+    - Find all files that contain net.ipv4.conf.default.log_martians
+  ansible.builtin.shell:
+    cmd: |-
+      set -o pipefail
+      find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*net.ipv4.conf.default.log_martians\s*=\s*.*$'
+    executable: /bin/bash
+  register: find_all_values
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84014-0
+  - DISA-STIG-RHEL-09-253030
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5(3)(a)
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_conf_default_log_martians
+  - unknown_severity
+
+- name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default
+    - Find all files that set net.ipv4.conf.default.log_martians to correct value
+  ansible.builtin.shell:
+    cmd: |-
+      set -o pipefail
+      find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*net.ipv4.conf.default.log_martians\s*=\s*{{ sysctl_net_ipv4_conf_default_log_martians_value }}$'
+    executable: /bin/bash
+  register: find_correct_value
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84014-0
+  - DISA-STIG-RHEL-09-253030
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5(3)(a)
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_conf_default_log_martians
+  - unknown_severity
+
+- name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default
+    - Comment out any occurrences of net.ipv4.conf.default.log_martians from config
+    files
+  ansible.builtin.replace:
+    path: '{{ item | split(":") | first }}'
+    regexp: ^[\s]*net.ipv4.conf.default.log_martians
+    replace: '#net.ipv4.conf.default.log_martians'
+  loop: '{{ find_all_values.stdout_lines }}'
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - find_correct_value.stdout_lines | length == 0 or find_all_values.stdout_lines
+    | length > find_correct_value.stdout_lines | length
+  tags:
+  - CCE-84014-0
+  - DISA-STIG-RHEL-09-253030
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5(3)(a)
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_conf_default_log_martians
+  - unknown_severity
+
+- name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default
+    - Check if /etc/sysctl.conf exists
+  ansible.builtin.stat:
+    path: /etc/sysctl.conf
+  register: sysctl_conf_stat
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84014-0
+  - DISA-STIG-RHEL-09-253030
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5(3)(a)
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_conf_default_log_martians
+  - unknown_severity
+
+- name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default
+    - Comment out any occurrences of net.ipv4.conf.default.log_martians from /etc/sysctl.conf
+  ansible.builtin.replace:
+    path: /etc/sysctl.conf
+    regexp: ^[\s]*net.ipv4.conf.default.log_martians
+    replace: '#net.ipv4.conf.default.log_martians'
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - sysctl_conf_stat.stat.exists
+  tags:
+  - CCE-84014-0
+  - DISA-STIG-RHEL-09-253030
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5(3)(a)
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_conf_default_log_martians
+  - unknown_severity
+
+- name: Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default
+    - Ensure sysctl net.ipv4.conf.default.log_martians is set
+  ansible.posix.sysctl:
+    name: net.ipv4.conf.default.log_martians
+    value: '{{ sysctl_net_ipv4_conf_default_log_martians_value }}'
+    sysctl_file: /etc/sysctl.d/net_ipv4_conf_default_log_martians.conf
+    state: present
+    reload: true
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84014-0
+  - DISA-STIG-RHEL-09-253030
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5(3)(a)
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_conf_default_log_martians
+  - unknown_severity
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-84015-7
+  - DISA-STIG-RHEL-09-253060
+  - NIST-800-171-03.04.02
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5
+  - PCI-DSS-Req-1.4.3
+  - PCI-DSSv4-1.4
+  - PCI-DSSv4-1.4.2
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_icmp_ignore_bogus_error_responses
+  - unknown_severity
+
+- name: Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces
+    - Set fact for sysctl paths
+  ansible.builtin.set_fact:
+    sysctl_paths:
+    - /etc/sysctl.d/
+    - /run/sysctl.d/
+    - /usr/local/lib/sysctl.d/
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84015-7
+  - DISA-STIG-RHEL-09-253060
+  - NIST-800-171-03.04.02
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5
+  - PCI-DSS-Req-1.4.3
+  - PCI-DSSv4-1.4
+  - PCI-DSSv4-1.4.2
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_icmp_ignore_bogus_error_responses
+  - unknown_severity
+
+- name: Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces
+    - Find all files that contain net.ipv4.icmp_ignore_bogus_error_responses
+  ansible.builtin.shell:
+    cmd: |-
+      set -o pipefail
+      find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*net.ipv4.icmp_ignore_bogus_error_responses\s*=\s*.*$'
+    executable: /bin/bash
+  register: find_all_values
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84015-7
+  - DISA-STIG-RHEL-09-253060
+  - NIST-800-171-03.04.02
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5
+  - PCI-DSS-Req-1.4.3
+  - PCI-DSSv4-1.4
+  - PCI-DSSv4-1.4.2
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_icmp_ignore_bogus_error_responses
+  - unknown_severity
+
+- name: Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces
+    - Find all files that set net.ipv4.icmp_ignore_bogus_error_responses to correct
+    value
+  ansible.builtin.shell:
+    cmd: |-
+      set -o pipefail
+      find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*net.ipv4.icmp_ignore_bogus_error_responses\s*=\s*{{ sysctl_net_ipv4_icmp_ignore_bogus_error_responses_value }}$'
+    executable: /bin/bash
+  register: find_correct_value
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84015-7
+  - DISA-STIG-RHEL-09-253060
+  - NIST-800-171-03.04.02
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5
+  - PCI-DSS-Req-1.4.3
+  - PCI-DSSv4-1.4
+  - PCI-DSSv4-1.4.2
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_icmp_ignore_bogus_error_responses
+  - unknown_severity
+
+- name: Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces
+    - Comment out any occurrences of net.ipv4.icmp_ignore_bogus_error_responses from
+    config files
+  ansible.builtin.replace:
+    path: '{{ item | split(":") | first }}'
+    regexp: ^[\s]*net.ipv4.icmp_ignore_bogus_error_responses
+    replace: '#net.ipv4.icmp_ignore_bogus_error_responses'
+  loop: '{{ find_all_values.stdout_lines }}'
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - find_correct_value.stdout_lines | length == 0 or find_all_values.stdout_lines
+    | length > find_correct_value.stdout_lines | length
+  tags:
+  - CCE-84015-7
+  - DISA-STIG-RHEL-09-253060
+  - NIST-800-171-03.04.02
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5
+  - PCI-DSS-Req-1.4.3
+  - PCI-DSSv4-1.4
+  - PCI-DSSv4-1.4.2
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_icmp_ignore_bogus_error_responses
+  - unknown_severity
+
+- name: Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces
+    - Check if /etc/sysctl.conf exists
+  ansible.builtin.stat:
+    path: /etc/sysctl.conf
+  register: sysctl_conf_stat
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84015-7
+  - DISA-STIG-RHEL-09-253060
+  - NIST-800-171-03.04.02
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5
+  - PCI-DSS-Req-1.4.3
+  - PCI-DSSv4-1.4
+  - PCI-DSSv4-1.4.2
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_icmp_ignore_bogus_error_responses
+  - unknown_severity
+
+- name: Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces
+    - Comment out any occurrences of net.ipv4.icmp_ignore_bogus_error_responses from
+    /etc/sysctl.conf
+  ansible.builtin.replace:
+    path: /etc/sysctl.conf
+    regexp: ^[\s]*net.ipv4.icmp_ignore_bogus_error_responses
+    replace: '#net.ipv4.icmp_ignore_bogus_error_responses'
+  when:
+  - '"kernel-core" in ansible_facts.packages'
+  - sysctl_conf_stat.stat.exists
+  tags:
+  - CCE-84015-7
+  - DISA-STIG-RHEL-09-253060
+  - NIST-800-171-03.04.02
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5
+  - PCI-DSS-Req-1.4.3
+  - PCI-DSSv4-1.4
+  - PCI-DSSv4-1.4.2
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_icmp_ignore_bogus_error_responses
+  - unknown_severity
+
+- name: Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces
+    - Ensure sysctl net.ipv4.icmp_ignore_bogus_error_responses is set
+  ansible.posix.sysctl:
+    name: net.ipv4.icmp_ignore_bogus_error_responses
+    value: '{{ sysctl_net_ipv4_icmp_ignore_bogus_error_responses_value }}'
+    sysctl_file: /etc/sysctl.d/net_ipv4_icmp_ignore_bogus_error_responses.conf
+    state: present
+    reload: true
+  when: '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-84015-7
+  - DISA-STIG-RHEL-09-253060
+  - NIST-800-171-03.04.02
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-SC-5
+  - PCI-DSS-Req-1.4.3
+  - PCI-DSSv4-1.4
+  - PCI-DSSv4-1.4.2
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - reboot_required
+  - sysctl_net_ipv4_icmp_ignore_bogus_error_responses
+  - unknown_severity
+
+- name: Gather the package facts
+  package_facts:
+    manager: auto
+  tags:
+  - CCE-83871-4
+  - DISA-STIG-RHEL-09-231045
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
+  - configure_strategy
+  - high_disruption
+  - low_complexity
+  - mount_option_home_nodev
+  - no_reboot_needed
+  - unknown_severity
+
+- name: 'Add nodev Option to /home: Check information associated to mountpoint'
+  ansible.builtin.command: findmnt --fstab '/home'
+  register: device_name
+  failed_when: device_name.rc > 1
+  changed_when: false
+  check_mode: false
+  when:
+  - ( not ( "kernel-core" in ansible_facts.packages and "bootc" in ansible_facts.packages
+    and not "openshift-kubelet" in ansible_facts.packages and "ostree" in ansible_proc_cmdline
+    ) and not ( ansible_virtualization_type in ["docker", "lxc", "openvz", "podman",
+    "container"] ) )
+  - '"/home" in ansible_mounts | map(attribute="mount") | list'
+  tags:
+  - CCE-83871-4
+  - DISA-STIG-RHEL-09-231045
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
+  - configure_strategy
+  - high_disruption
+  - low_complexity
+  - mount_option_home_nodev
+  - no_reboot_needed
+  - unknown_severity
+
+- name: 'Add nodev Option to /home: Create mount_info dictionary variable'
+  set_fact:
+    mount_info: '{{ mount_info|default({})|combine({item.0: item.1}) }}'
+  with_together:
+  - '{{ device_name.stdout_lines[0].split() | map(''lower'') | list }}'
+  - '{{ device_name.stdout_lines[1].split() | list }}'
+  when:
+  - ( not ( "kernel-core" in ansible_facts.packages and "bootc" in ansible_facts.packages
+    and not "openshift-kubelet" in ansible_facts.packages and "ostree" in ansible_proc_cmdline
+    ) and not ( ansible_virtualization_type in ["docker", "lxc", "openvz", "podman",
+    "container"] ) )
+  - '"/home" in ansible_mounts | map(attribute="mount") | list'
+  - device_name.stdout is defined and device_name.stdout_lines is defined
+  - (device_name.stdout | length > 0)
+  tags:
+  - CCE-83871-4
+  - DISA-STIG-RHEL-09-231045
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
+  - configure_strategy
+  - high_disruption
+  - low_complexity
+  - mount_option_home_nodev
+  - no_reboot_needed
+  - unknown_severity
+
+- name: 'Add nodev Option to /home: If /home not mounted, craft mount_info manually'
+  set_fact:
+    mount_info: '{{ mount_info|default({})|combine({item.0: item.1}) }}'
+  with_together:
+  - - target
+    - source
+    - fstype
+    - options
+  - - /home
+    - ''
+    - ''
+    - defaults
+  when:
+  - ( not ( "kernel-core" in ansible_facts.packages and "bootc" in ansible_facts.packages
+    and not "openshift-kubelet" in ansible_facts.packages and "ostree" in ansible_proc_cmdline
+    ) and not ( ansible_virtualization_type in ["docker", "lxc", "openvz", "podman",
+    "container"] ) )
+  - '"/home" in ansible_mounts | map(attribute="mount") | list'
+  - ("--fstab" | length == 0)
+  - device_name.stdout is defined and device_name.stdout_lines is defined
+  - (device_name.stdout | length == 0)
+  tags:
+  - CCE-83871-4
+  - DISA-STIG-RHEL-09-231045
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
+  - configure_strategy
+  - high_disruption
+  - low_complexity
+  - mount_option_home_nodev
+  - no_reboot_needed
+  - unknown_severity
+
+- name: 'Add nodev Option to /home: Make sure nodev option is part of the to /home
+    options'
+  set_fact:
+    mount_info: '{{ mount_info | combine( {''options'':''''~(mount_info.options |
+      default(''''))~('','' if (mount_info.options | default('''')) else '''')~''nodev''
+      }) }}'
+  when:
+  - ( not ( "kernel-core" in ansible_facts.packages and "bootc" in ansible_facts.packages
+    and not "openshift-kubelet" in ansible_facts.packages and "ostree" in ansible_proc_cmdline
+    ) and not ( ansible_virtualization_type in ["docker", "lxc", "openvz", "podman",
+    "container"] ) )
+  - '"/home" in ansible_mounts | map(attribute="mount") | list'
+  - mount_info is defined and "nodev" not in (mount_info.options | default(''))
+  tags:
+  - CCE-83871-4
+  - DISA-STIG-RHEL-09-231045
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
+  - configure_strategy
+  - high_disruption
+  - low_complexity
+  - mount_option_home_nodev
+  - no_reboot_needed
+  - unknown_severity
+
+- name: 'Add nodev Option to /home: Ensure /home is mounted with nodev option'
+  ansible.posix.mount:
+    path: /home
+    src: '{{ mount_info.source | default('''') }}'
+    opts: '{{ mount_info.options | default('''') }}'
+    state: mounted
+    fstype: '{{ mount_info.fstype | default('''') }}'
+  register: mount_result
+  failed_when:
+  - mount_result is failed
+  - '''target is busy'' not in (mount_result.msg | default(''''))'
+  - '''already mounted'' not in (mount_result.msg | default(''''))'
+  when:
+  - ( not ( "kernel-core" in ansible_facts.packages and "bootc" in ansible_facts.packages
+    and not "openshift-kubelet" in ansible_facts.packages and "ostree" in ansible_proc_cmdline
+    ) and not ( ansible_virtualization_type in ["docker", "lxc", "openvz", "podman",
+    "container"] ) )
+  - '"/home" in ansible_mounts | map(attribute="mount") | list'
+  - mount_info is defined
+  - (device_name.stdout is defined and (device_name.stdout | length > 0)) or ("--fstab"
+    | length == 0)
+  tags:
+  - CCE-83871-4
+  - DISA-STIG-RHEL-09-231045
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
+  - configure_strategy
+  - high_disruption
+  - low_complexity
+  - mount_option_home_nodev
+  - no_reboot_needed
+  - unknown_severity

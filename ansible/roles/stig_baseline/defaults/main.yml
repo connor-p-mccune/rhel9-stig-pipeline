@@ -1,0 +1,91 @@
+# GENERATED FILE. Do not edit by hand.
+# Built by scripts/build-role.py from the "vars" section of
+# ansible/remediate-full.yml (scap-security-guide 0.1.83, DISA STIG V2R10).
+# These are the values the STIG content uses (password length, timeouts,
+# audit settings, banner text, and so on). They are defaults, the
+# lowest-priority variables, so an organization can override any of them
+# without editing the role.
+---
+var_aide_scan_notification_email: !!str root@localhost
+var_system_crypto_policy: !!str FIPS
+inactivity_timeout_value: !!str 600
+var_screensaver_lock_delay: !!str 0
+var_sudo_timestamp_timeout: !!str 0
+var_authselect_profile: !!str sssd
+login_banner_contents: !!str You are accessing a U.S. Government (USG) Information System (IS) that is\nprovided for USG-authorized use only. By using this IS (which includes any\ndevice attached to this IS), you consent to the following conditions:\n\n-The USG routinely intercepts and monitors communications on this IS for\npurposes including, but not limited to, penetration testing, COMSEC monitoring,\nnetwork operations and defense, personnel misconduct (PM), law enforcement\n(LE), and counterintelligence (CI) investigations.\n\n-At any time, the USG may inspect and seize data stored on this IS.\n\n-Communications using, or data stored on, this IS are not private, are subject\nto routine monitoring, interception, and search, and may be disclosed or used\nfor any USG-authorized purpose.\n\n-This IS includes security measures (e.g., authentication and access controls)\nto protect USG interests--not for your personal benefit or privacy.\n\n-Notwithstanding the above, using this IS does not constitute consent to PM, LE\nor CI investigative searching or monitoring of the content of privileged\ncommunications, or work product, related to personal representation or services\nby attorneys, psychotherapists, or clergy, and their assistants. Such\ncommunications and work product are private and confidential. See User\nAgreement for details.
+dconf_login_banner_contents: !!str You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only. By using this IS (which includes any device attached to this IS), you consent to the following conditions:\n-The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.\n-At any time, the USG may inspect and seize data stored on this IS.\n-Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose.\n-This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.\n-Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.
+var_accounts_passwords_pam_faillock_deny: !!str 3
+var_accounts_passwords_pam_faillock_dir: !!str /var/log/faillock
+var_accounts_passwords_pam_faillock_fail_interval: !!str 900
+var_accounts_passwords_pam_faillock_unlock_time: !!str 0
+var_password_pam_dcredit: !!str -1
+var_password_pam_dictcheck: !!str 1
+var_password_pam_difok: !!str 8
+var_password_pam_lcredit: !!str -1
+var_password_pam_maxclassrepeat: !!str 4
+var_password_pam_maxrepeat: !!str 3
+var_password_pam_minclass: !!str 4
+var_password_pam_minlen: !!str 15
+var_password_pam_ocredit: !!str -1
+var_password_pam_retry: !!str 3
+var_password_pam_ucredit: !!str -1
+var_password_hashing_algorithm_pam: !!str sha512
+var_password_hashing_algorithm: !!str SHA512
+var_logind_session_timeout: !!str 600
+var_smartcard_drivers: !!str cac
+var_account_disable_post_pw_expiration: !!str 35
+var_accounts_maximum_age_login_defs: !!str 180
+var_accounts_minimum_age_login_defs: !!str 1
+var_password_pam_unix_rounds: !!str 100000
+var_accounts_fail_delay: !!str 4
+var_accounts_max_concurrent_login_sessions: !!str 10
+var_accounts_tmout: !!str 600
+var_user_initialization_files_regex: !!str ^\.[\w\- ]+$
+var_accounts_user_umask: !!str 077
+rsyslog_remote_loghost_address: !!str logcollector
+sysctl_net_ipv6_conf_all_accept_ra_value: !!str 0
+sysctl_net_ipv6_conf_all_accept_redirects_value: !!str 0
+sysctl_net_ipv6_conf_all_accept_source_route_value: !!str 0
+sysctl_net_ipv6_conf_all_forwarding_value: !!str 0
+sysctl_net_ipv6_conf_default_accept_ra_value: !!str 0
+sysctl_net_ipv6_conf_default_accept_redirects_value: !!str 0
+sysctl_net_ipv6_conf_default_accept_source_route_value: !!str 0
+sysctl_net_ipv4_conf_all_accept_redirects_value: !!str 0
+sysctl_net_ipv4_conf_all_accept_source_route_value: !!str 0
+sysctl_net_ipv4_conf_all_forwarding_value: !!str 0
+sysctl_net_ipv4_conf_all_log_martians_value: !!str 1
+sysctl_net_ipv4_conf_all_rp_filter_value: !!str 1
+sysctl_net_ipv4_conf_default_accept_redirects_value: !!str 0
+sysctl_net_ipv4_conf_default_accept_source_route_value: !!str 0
+sysctl_net_ipv4_conf_default_log_martians_value: !!str 1
+sysctl_net_ipv4_conf_default_rp_filter_value: !!str 1
+sysctl_net_ipv4_icmp_echo_ignore_broadcasts_value: !!str 1
+sysctl_net_ipv4_icmp_ignore_bogus_error_responses_value: !!str 1
+sysctl_net_ipv4_tcp_syncookies_value: !!str 1
+var_networkmanager_dns_mode: !!str default
+var_removable_partition: !!str /dev/cdrom
+sysctl_kernel_kptr_restrict_value: !!str 1
+var_selinux_policy_name: !!str targeted
+var_selinux_state: !!str enforcing
+var_postfix_root_mail_alias: !!str change_me@localhost
+var_multiple_time_servers: !!str 0.us.pool.ntp.mil
+var_time_service_set_maxpoll: !!str 16
+var_sshd_set_keepalive: !!str 1
+sshd_idle_timeout_value: !!str 600
+firewalld_sshd_zone: !!str public
+var_rekey_limit_size: !!str 1G
+var_rekey_limit_time: !!str 1h
+var_sssd_certificate_verification_digest_function: !!str sha512
+var_audit_backlog_limit: !!str 8192
+var_audit_failure_mode: !!str 2
+var_auditd_disk_error_action: !!str halt
+var_auditd_disk_full_action: !!str halt
+var_auditd_action_mail_acct: !!str root
+var_auditd_admin_space_left_action: !!str single
+var_auditd_admin_space_left_percentage: !!str 5
+var_auditd_max_log_file_action: !!str rotate
+var_auditd_space_left_action: !!str email
+var_auditd_space_left_percentage: !!str 25
+var_auditd_freq: !!str 100
+var_auditd_name_format: !!str hostname|fqd|numeric
+
