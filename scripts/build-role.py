@@ -128,6 +128,12 @@ def describe_task(chunk, number):
     return rule_ids[0], severities[0]
 
 
+def write_file(path, text):
+    """Write with Linux line endings on any system (works on Python 3.9)."""
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text)
+
+
 def content_version(header_lines):
     text = "".join(header_lines)
     ssg = re.search(r"Benchmark Version:\s*(\S+)", text)
@@ -182,7 +188,7 @@ def main():
         body = "\n".join("".join(task) for task in tasks)
         text = file_header(descriptions[name], ssg_version, stig_version,
                            len(tasks), len(rules_per_file[name])) + body
-        (ROLE / "tasks" / name).write_text(text, encoding="utf-8", newline="\n")
+        write_file(ROLE / "tasks" / name, text)
 
     defaults = (
         "# GENERATED FILE. Do not edit by hand.\n"
@@ -195,7 +201,7 @@ def main():
         "---\n"
         + "".join(dedent(var_lines, 4)) + "\n"
     )
-    (ROLE / "defaults" / "main.yml").write_text(defaults, encoding="utf-8", newline="\n")
+    write_file(ROLE / "defaults" / "main.yml", defaults)
 
     # ---- report -----------------------------------------------------------------
     print(f"Source: {SOURCE.relative_to(REPO)} "
