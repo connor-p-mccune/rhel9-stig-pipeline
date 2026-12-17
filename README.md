@@ -1,108 +1,55 @@
 # Automated DISA STIG Hardening Pipeline: RHEL 9 on AWS
 
-A pipeline that launches a stock Red Hat Enterprise Linux 9 server on AWS, measures it against the DISA STIG, fixes what is safe to fix automatically, measures again, and (planned) bakes the result into a hardened "golden" machine image, with a written record of every rule deliberately left alone and why.
+This project takes a stock RHEL 9 server on AWS and hardens it against the DISA STIG, the Defense Department's security configuration checklist. Scan it, fix what's safe to fix with Ansible, scan it again. Any rule I chose not to apply gets written up with a reason. The end goal, still in progress, is a golden image that won't build unless it passes.
 
-> **Status: in progress (last updated December 2026).** The test server, the baseline measurement, and the remediation tooling are built and committed. The hardened re-scan, the exclusions register, the golden image build, and CI are next. See [Progress](#progress) and [Roadmap](#roadmap).
+**Status (December 2026):** Remediation and the exclusions register are done. I'm finishing the Ansible role now; its first test turned up tasks that change something on every run, even on a server that's already hardened, so I wrote fixes and the re-test is next. Packer and CI come after that.
 
----
+## Results
 
-## Baseline results
+| | Baseline | Hardened | Tailored |
+|---|---:|---:|---:|
+| Score (out of 100) | 46.48 | 92.59 | 98.60 |
+| CAT I fails | 10 | 3 | 0 |
+| CAT II fails | 222 | 14 | 5 |
+| CAT III fails | 20 | 6 | 1 |
+| All fails | 255 | 23 | 6 |
 
-A fresh server built from Red Hat's official RHEL 9.8 image, scanned with OpenSCAP against the DISA STIG profile before any changes:
+Baseline and Hardened are the full STIG, scored before and after remediation. Tailored is the same server again, minus the 17 rules in the [exclusions register](docs/exclusions-register.md), so the jump to 98.60 is just those rules coming out of the math. No extra fixes went into it. Ten rules have no automated check at all, and none of the columns count them as passes.
 
-| | Pass | Fail | Not applicable | Not checked |
-|---|---:|---:|---:|---:|
-| CAT I (most severe) | 12 | 10 | 6 | 1 |
-| CAT II | 151 | 223 | 34 | 9 |
-| CAT III | 5 | 20 | 2 | 0 |
-| Unrated | 0 | 3 | 1 | 0 |
-| **Total** | **168** | **256** | **43** | **10** |
+Of the 23 rules still failing after remediation, 17 are deliberate exclusions, and each one explains why it's skipped and what covers the risk instead. Most just can't be done on a running cloud server. FIPS mode and separate disk partitions have to be set up at install time, for example, and removing passwordless sudo would leave no way to get root on a key-only image. The other 6 are fixable. I'm tracking them as open findings until the Ansible role closes them.
 
-**Baseline score: 46.46 / 100.** "Not checked" means no automated test exists for that rule. Those rules are reported separately, never counted as passes.
-
-Scanned 2026-09-25 with scap-security-guide 0.1.82-2.el9_8 (DISA STIG for RHEL 9, V2R9) and OpenSCAP 1.3.14, on image `RHEL-9.8.0_HVM-20260908-x86_64-0-Hourly2-GP3`. Full evidence is committed: [`reports/baseline/`](reports/baseline/) (HTML report, raw XCCDF results, JSON summary). Hardened and tailored results will be added here as a before/after table.
-
----
+The scans used scap-security-guide 0.1.83 (DISA STIG for RHEL 9, V2R10) and OpenSCAP 1.3.16 on `RHEL-9.8.0_HVM-20260908-x86_64-0-Hourly2-GP3`. Everything they produced is committed in [`reports/`](reports/).
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    A["Stock RHEL 9.8 image<br/>(Terraform)"] --> B["Baseline scan<br/>(OpenSCAP)"]
-    B --> C["Fixes for failed rules<br/>(Ansible, run on the server)"]
-    C --> D["Hardened scan<br/>(OpenSCAP)"]
+    A["Stock RHEL 9.8<br/>(Terraform)"] --> B["Baseline scan"]
+    B --> C["Ansible fixes"]
+    C --> D["Hardened scan"]
     D --> E["Exclusions register<br/>+ tailored scan"]
-    E --> F["Golden image with<br/>compliance gate (Packer)"]
-    F --> G["Fresh server from image<br/>+ verification scan"]
+    E --> F["Ansible role"]
+    F --> G["Golden image<br/>(Packer)"]
+    G --> H["Scan a fresh server<br/>from the image"]
 ```
 
-1. **Terraform** creates one RHEL 9 test server, reachable over SSH only from the operator's current IP address.
-2. **OpenSCAP** scans it against the DISA STIG profile from the SCAP Security Guide and records a baseline.
-3. **Ansible** applies fixes generated from that scan, so only rules that actually failed are touched. It runs *on the server against itself*, because Ansible can't run from the Windows workstation that drives the pipeline.
-4. **OpenSCAP** scans again to measure the improvement.
-5. Rules that can't or shouldn't be applied go into an **exclusions register** and a **tailoring file**, so the scanner reports against the documented baseline.
-6. **Packer** builds an AMI that runs the same fixes automatically, and **fails the build** if the score is below a minimum.
-7. **Terraform** launches a fresh server from that image and scans it to prove it starts hardened.
+My laptop runs Windows, and Ansible doesn't. So Terraform builds the server from the laptop, and the server pulls this repo and hardens itself, then pushes its scan results back. Packer will do the same thing with `ansible-local` when it builds the image, and the build will fail if the score comes in under a minimum.
 
----
-
-## Progress
-
-| Stage | Status | Where |
-|---|---|---|
-| Project structure, evidence policy (scan reports are committed on purpose) | Done | [`.gitignore`](.gitignore), [`docs/decisions.md`](docs/decisions.md) |
-| Test server with SSH restricted to one IP | Done | [`terraform/server/`](terraform/server/) |
-| Scanner install, scan wrapper, results parser | Done | [`scripts/`](scripts/) |
-| Baseline scan and analysis of 10 representative failures | Done | [`reports/baseline/`](reports/baseline/), [`docs/findings-walkthrough.md`](docs/findings-walkthrough.md) |
-| Remediation script with dry run, skip list, and pre-reboot lockout checks | Done | [`scripts/remediate.sh`](scripts/remediate.sh), [`scripts/compare.py`](scripts/compare.py) |
-| Hardened re-scan and before/after comparison | In progress | `reports/hardened/` |
-| Exclusions register and tailoring file | Planned | `docs/exclusions-register.md` |
-| Ansible role, idempotency check, linting | Planned | `ansible/` |
-| Packer golden image with compliance gate | Planned | `packer/` |
-| Verification scan of a server launched from the image | Planned | `terraform/from-ami/`, `reports/from-ami/` |
-| CI: lint and scan-regression checks on GitHub Actions | Planned | `.github/workflows/` |
-
----
-
-## Design decisions and findings so far
-
-The full log, with reasons, is in [`docs/decisions.md`](docs/decisions.md).
-
-- **The server hardens itself.** The workstation is Windows, and Ansible doesn't run on Windows. So the server pulls the code from GitHub and runs Ansible against itself. This is the same pattern Packer's `ansible-local` provisioner will use for the image build.
-- **Measure, fix, measure again.** Every change has to trace back to a failed rule in the baseline report. That's why the fix playbook is generated from the scan results rather than from the whole profile.
-- **Some rules are deliberately not applied.** The remediation run skips rules that would break the only way into a cloud server, or the tools doing the work:
-  - Removing `ec2-user`'s passwordless sudo would leave no way to become root on a key-only cloud image.
-  - `fapolicyd` in deny-by-default mode blocks Python files that aren't from RPM packages, including Ansible collections and this project's own scripts. It needs an allow list first.
-  - FIPS mode can only be enabled at install time on RHEL 9, so there is no automatic fix for it.
-  - Separate disk partitions (`/var/log/audit` and others) can't be added to a running system.
-
-  Each of these will get an entry in the exclusions register with a compensating control and the correct fix for a real deployment.
-- **The base image is pinned by exact name.** The original Terraform looked up "the newest RHEL 9 image." When Red Hat published a rebuilt RHEL 9.6 image dated after the 9.8 image, a routine `terraform apply` silently *replaced* the test server with a different OS release. Scores are only comparable on the same starting image, so the image is now pinned.
-- **The STIG's crypto policy locks out Ed25519 SSH keys.** The STIG switches the system to the `FIPS:STIG` crypto policy, which only accepts FIPS-approved key types. The remediation script checks every authorized login key against the SSH daemon's effective settings before allowing a reboot. On the first run that check stopped the reboot, because the only login key was Ed25519. AWS key pairs only accept RSA or Ed25519, so the project now uses an RSA 4096 key, the one type both sides accept.
-- **Remediation is built to survive real conditions.** It does a dry run (check mode) first, keeps going past individual task failures while logging them, runs in the background so a dropped SSH connection doesn't kill a 30-minute run, and makes the operator prove a fresh SSH login works before rebooting.
-
----
-
-## Repository layout
+## Repo layout
 
 ```
-terraform/server/     Test server: pinned RHEL 9.8 image, t3.small, SSH from one IP
-terraform/from-ami/   (planned) Server launched from the golden image
-scripts/              bootstrap.sh, scan.sh, parse_results.py, remediate.sh, compare.py
-ansible/              (planned) Generated playbooks, then a stig_baseline role
-packer/               (planned) Golden image build with a compliance gate
-reports/              Scan evidence. baseline/ is committed; hardened/, tailored/, from-ami/ to come
-docs/                 decisions.md, findings-walkthrough.md
-.github/workflows/    (planned) CI
+terraform/server/   the test server
+scripts/            scan, remediate, compare, tailoring, and role scripts
+ansible/            generated playbooks, the exclusion list, tailoring file, and stig_baseline role
+reports/            scan evidence
+docs/               decisions, findings walkthrough, exclusions register
 ```
 
-[`scripts/README.md`](scripts/README.md) describes each script and where it runs.
+[`scripts/README.md`](scripts/README.md) explains each script.
 
----
+## Run it yourself
 
-## Run it yourself (current stages)
-
-**Laptop (PowerShell)**, with an AWS CLI profile and an SSH key pair already set up:
+On the laptop (PowerShell), with an AWS CLI profile and an SSH key pair set up:
 
 ```powershell
 cd terraform\server
@@ -111,37 +58,36 @@ terraform apply -var="aws_profile=<your-profile>"
 terraform output ssh_command
 ```
 
-**Server (over SSH)**:
+On the server:
 
 ```bash
 sudo dnf install -y git
 git clone https://github.com/connor-p-mccune/rhel9-stig-pipeline.git
 cd rhel9-stig-pipeline
-./scripts/bootstrap.sh            # installs OpenSCAP, SCAP Security Guide, Ansible; prints versions
-./scripts/scan.sh baseline        # baseline scan -> reports/baseline/
-./scripts/remediate.sh            # dry run, apply, login checks before reboot
-# after reboot:
-./scripts/scan.sh hardened && python3 scripts/compare.py
+./scripts/bootstrap.sh
+./scripts/scan.sh baseline
+./scripts/remediate.sh            # dry run, apply, login checks before the reboot
+# after the reboot:
+./scripts/scan.sh hardened
+./scripts/make-tailoring.sh
+./scripts/scan.sh tailored ansible/tailoring.xml
+python3 scripts/compare.py
 ```
 
-Running the server costs a few cents per hour. Stop it when you're not using it.
+The server costs a few cents an hour while it's running, so stop it when you're done.
 
----
+## What's next
 
-## Roadmap
+1. Get the role to pass the re-run test (a second run should change nothing) and close the 6 open findings.
+2. Build the golden AMI with Packer.
+3. Launch a server from that image and scan it on first boot.
+4. Add GitHub Actions for linting and a scan check in a CentOS Stream 9 container.
 
-1. Re-run remediation end to end with an RSA login key, publish the hardened scan and before/after table.
-2. Write the exclusions register (bucketed: install-time only, breaks this environment, needs missing infrastructure, not applicable), build the tailoring file from one shared rule list, and publish a tailored score.
-3. Restructure the fixes into an Ansible role split by severity. Prove it's idempotent (a second run reports `changed=0`) and lint it.
-4. Build the golden AMI with Packer (`ansible-local`), gated on a minimum compliance score.
-5. Launch a server from the AMI and scan it on first boot.
-6. Add GitHub Actions: linting plus a scan-regression check in a CentOS Stream 9 container. That score won't be comparable to the VM scans, and it will be labeled that way.
+## Limitations
 
-## Known limitations
-
-- This is a single-purpose lab server with no application on it, so the trade-offs are simpler than in production.
-- DISA updates the STIG quarterly. Scores are only reproducible against the pinned content versions listed above.
-- FIPS mode and separate partitions require install-time changes (Kickstart or Image Builder), which are out of scope for hardening a running image.
+- It's one lab server with nothing running on it, so the tradeoffs are easier than they'd be in production.
+- DISA updates the STIG every quarter. These scores only hold for the content version listed above.
+- Remote logging passes the scan, but it points at a placeholder host because there's no log server yet.
 
 ## Sources
 
